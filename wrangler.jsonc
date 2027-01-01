@@ -4,5 +4,7 @@
   "compatibility_date": "2026-12-31",
   "workers_dev": true,
   "preview_urls": true,
+  // Lets every branch except main get its own preview link
+  "previews": {},
   "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }
