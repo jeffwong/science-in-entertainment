@@ -111,3 +111,79 @@ save('science-of-warp-drive', 'starlight', svg(720, 400, `<rect width="720" heig
   save('science-of-warp-drive', 'fold', svg(720, 330, `<rect width="720" height="330" fill="${PAPER}"/><g transform="translate(-10 -400)">${sheet(mid, last)}${sheet(0, mid)}${star(440, 631)}<path d="M440 522v86" stroke="${DEEP}" stroke-width="4"/><path d="M430 596l10 20 10-20z" fill="${DEEP}"/>${ship(440, 507, 0.38, INK, '#5c6570')}${text(462, 576, 'Shortcut', { anchor: 'start', fill: DEEP })}</g>${text(300, 300, 'The long way around', { fill: '#5c6570' })}`));
 }
 
+
+// Star Trek weapons post.
+{
+  const POST = 'star-trek-weapons', SOFT = '#5c6570', AMBER = '#e0a25c', PALEBLUE = '#cfe0f2';
+  const paper = (w, h, s) => svg(w, h, `<rect width="${w}" height="${h}" fill="${PAPER}"/>${s}`);
+  const arrow = (x1, y1, x2, y2, { color = DEEP, width = 5, dash = '' } = {}) => {
+    const a = Math.atan2(y2 - y1, x2 - x1), ex = x2 - 16 * Math.cos(a), ey = y2 - 16 * Math.sin(a);
+    return `<path d="M${x1} ${y1}L${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="${color}" stroke-width="${width}"${dash && ` stroke-dasharray="${dash}"`}/><path transform="translate(${x2} ${y2}) rotate(${((a * 180) / Math.PI).toFixed(1)})" d="M-20-11 0 0-20 11z" fill="${color}"/>`;
+  };
+  // The attacker: a blunt wedge, pointing right.
+  const enemy = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M34 0-14-24-30-16-20 0-30 16-14 24z" fill="${AMBER}" stroke="${INK}" stroke-width="2"/>`;
+  const ghost = (x, y, s) => `<g opacity=".32">${ship(x, y, s, DEEP, DEEP)}</g>`;
+
+  // Cover: waves from 24 small sources in a row, each a little later than the last, adding up to one slanted beam.
+  {
+    const N = 24, WAVE = 0.46, STEER = 0.66, GAP = WAVE / 2, k = (2 * Math.PI) / WAVE;
+    const field = (x, y) => {
+      let re = 0, im = 0;
+      for (let n = 0; n < N; n++) { const sx = (n - (N - 1) / 2) * GAP, r = Math.hypot(x - sx, y) + 0.25, p = k * r + k * sx * Math.sin(STEER); re += Math.cos(p) / Math.sqrt(r); im += Math.sin(p) / Math.sqrt(r); }
+      return [re, Math.hypot(re, im)];
+    };
+    let rows = '';
+    for (let j = 0; j < 80; j++) {
+      const y = 12.5 - j * 0.16, base = 14 + j * 8.1, K = 62 + j * 0.3;
+      const pts = []; for (let i = 0; i <= 240; i++) { const [z, size] = field((i * 5 - 210) / K, y); const e = Math.min(1, size / 5); pts.push([i * 5, (base - Math.max(-1, Math.min(1, z / 5)) * 15 * e).toFixed(1), e]); }
+      let bright = '', on = false;
+      for (const [x, v, e] of pts) { if (e > 0.5) { bright += `${on ? 'L' : 'M'}${x} ${v}`; on = true; } else on = false; }
+      rows += `<path d="M${pts.map(([x, v]) => `${x} ${v}`).join('L')}"/>${bright && `<path d="${bright}" fill="none" stroke="#a9d0f5" stroke-width="2.4"/>`}`;
+    }
+    save(POST, 'cover', svg(1200, 630, `<rect width="1200" height="630" fill="${DARK}"/><g fill="${DARK}" stroke="#36506c" stroke-width="1.2" stroke-linejoin="round">${rows}</g>${ship(985, 400, 0.95, '#fff', '#aeb9c5')}`));
+  }
+
+  // Phaser as a flow: plasma, crystal, strip, beam.
+  {
+    let cells = ''; for (let i = 0; i < 9; i++) cells += `<rect x="${402}" y="${92 + i * 28}" width="36" height="22" rx="4" fill="${i === 4 ? DEEP : PALEBLUE}" stroke="${DEEP}" stroke-width="2"/>`;
+    save(POST, 'phaser', paper(720, 420, `<rect x="30" y="182" width="130" height="66" rx="33" fill="#fff" stroke="${GREY}" stroke-width="3"/>${text(95, 223, 'Plasma', { size: 22 })}${arrow(162, 215, 212, 215)}<path d="M264 155 306 215 264 275 222 215z" fill="${AMBER}" stroke="${INK}" stroke-width="3"/><path d="M264 155V275M222 215H306" stroke="${INK}" stroke-width="1.5"/>${arrow(310, 215, 384, 215)}<rect x="390" y="78" width="60" height="274" rx="16" fill="#fff" stroke="${INK}" stroke-width="3"/>${cells}<path d="M440 215H690" stroke="${DEEP}" stroke-width="12"/><path d="M440 215H690" stroke="#fff" stroke-width="4"/>${text(95, 50, '1. Power')}${text(264, 50, '2. Crystal')}${text(420, 50, '3. Strip')}${text(590, 50, '4. Beam')}${text(264, 316, 'makes', { size: 21, fill: SOFT })}${text(264, 342, 'nadions', { size: 21, fill: SOFT })}${text(420, 392, 'many small emitters', { size: 21, fill: SOFT })}`));
+  }
+
+  // Torpedo cutaway.
+  save(POST, 'torpedo', paper(720, 360, `<path d="M70 130H540Q650 138 672 180 650 222 540 230H70Q52 180 70 130z" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M58 152 22 142V218L58 208z" fill="${GREY}"/><rect x="82" y="148" width="86" height="64" rx="8" fill="${PALEBLUE}" stroke="${DEEP}" stroke-width="3"/><rect x="198" y="148" width="140" height="64" rx="32" fill="#fff" stroke="${GREY}" stroke-width="3"/><rect x="362" y="148" width="140" height="64" rx="32" fill="#fff" stroke="${DEEP}" stroke-width="3" stroke-dasharray="8 6"/><circle cx="268" cy="180" r="17" fill="${GREY}"/><circle cx="432" cy="180" r="17" fill="${DEEP}"/><path d="M536 152H580Q626 160 640 180 626 200 580 208H536z" fill="${AMBER}" stroke="${INK}" stroke-width="2"/><g stroke="${INK}" stroke-width="1.5"><path d="M125 142V92M268 218V268M432 142V92M588 212V268"/></g>${text(125, 78, 'Engine')}${text(268, 296, 'Matter')}${text(432, 78, 'Antimatter')}${text(588, 296, 'Guidance')}${text(432, 262, 'held by', { size: 21, fill: SOFT })}${text(432, 288, 'magnets', { size: 21, fill: SOFT })}`));
+
+  // Phased array: together, then staggered.
+  {
+    const panel = (ox, tilt, label, note) => {
+      const n = 7, gap = 30, x0 = ox - ((n - 1) * gap) / 2, y0 = 300; let s = '';
+      const dir = [Math.sin(tilt), -Math.cos(tilt)], along = [Math.cos(tilt), Math.sin(tilt)];
+      for (let w = 1; w <= 5; w++) {
+        const cx = ox + dir[0] * (w * 32 + 24), cy = y0 + dir[1] * (w * 32 + 24), h = 92;
+        s += `<path d="M${(cx - along[0] * h).toFixed(1)} ${(cy - along[1] * h).toFixed(1)}L${(cx + along[0] * h).toFixed(1)} ${(cy + along[1] * h).toFixed(1)}" stroke="${GREY}" stroke-width="3"/>`;
+      }
+      s += arrow(ox + dir[0] * 20, y0 + dir[1] * 20, ox + dir[0] * 225, y0 + dir[1] * 225, { width: 6 });
+      for (let i = 0; i < n; i++) s += `<circle cx="${x0 + i * gap}" cy="${y0 + 14}" r="10" fill="${DEEP}"/>`;
+      return s + text(ox, 366, label) + text(ox, 398, note, { size: 21, fill: SOFT });
+    };
+    save(POST, 'array', paper(720, 430, `${panel(180, 0, 'All together', 'beam goes straight')}${panel(520, 0.5, 'One after another', 'beam goes sideways')}<path d="M360 60V390" stroke="${GREY}" stroke-width="1.5"/>`));
+  }
+
+  // Light lag: why two seconds.
+  {
+    const row = (y, label, body) => `${text(40, y - 40, label, { anchor: 'start' })}${enemy(76, y + 30)}${body}`;
+    const X = 590, S = 0.62;
+    save(POST, 'lag', paper(720, 600, `${row(74, '0 seconds: light leaves your ship', `${ship(X, 104, S, INK, SOFT)}${arrow(520, 104, 340, 104, { color: AMBER, dash: '10 7' })}`)}<path d="M40 164H680M40 340H680" stroke="${GREY}" stroke-width="1.5"/>${row(244, '1 second: they see it, and fire', `${ghost(X, 274, S)}${ship(X, 316, S, INK, SOFT)}${arrow(124, 274, 330, 274, { width: 7 })}`)}${row(424, '2 seconds: the beam arrives', `<path d="M124 454H700" stroke="${DEEP}" stroke-width="7"/>${ghost(X, 454, S)}${ship(X, 540, S, INK, SOFT)}${arrow(X - 88, 466, X - 88, 536, { color: INK, width: 3 })}${text(X - 104, 510, 'one ship length', { anchor: 'end', size: 22 })}`)}`));
+  }
+
+  // Turning circles: same turning force, twice the speed, four times the radius.
+  {
+    const r = 62, R = 4 * r, x = 250, y = 400;
+    save(POST, 'turn', paper(720, 470, `<path d="M60 ${y}H${x}" stroke="${GREY}" stroke-width="3" stroke-dasharray="8 8"/><path d="M${x} ${y}A${R} ${R} 0 0 0 ${x + R} ${y - R}" fill="none" stroke="${AMBER}" stroke-width="6"/><path d="M${x + R - 14} ${y - R + 4}l14-26 14 26z" fill="${AMBER}"/><path d="M${x} ${y}A${r} ${r} 0 1 0 ${x - r} ${y - r}" fill="none" stroke="${DEEP}" stroke-width="6"/><g transform="translate(${x - r} ${y - r}) rotate(90)">${ship(0, 0, 0.42, INK, SOFT)}</g><circle cx="${x + R * Math.sin(0.95)}" cy="${y - R + R * Math.cos(0.95)}" r="13" fill="${AMBER}" stroke="${INK}" stroke-width="2"/>${text(x, y - 2 * r - 50, 'Your ship')}${text(x, y - 2 * r - 22, 'tight turn', { size: 21, fill: SOFT })}${text(x + R + 24, y - R - 50, 'Torpedo')}${text(x + R + 84, y - 104, 'twice as fast,', { anchor: 'middle', size: 21, fill: SOFT })}${text(x + R + 84, y - 78, 'wide turn', { size: 21, fill: SOFT })}`));
+  }
+
+  // The Picard Maneuver as the enemy sees it.
+  {
+    const row = (y, label, body) => `${text(40, y - 42, label, { anchor: 'start' })}${enemy(76, y + 24)}${body}`;
+    save(POST, 'twoplaces', paper(720, 560, `${row(76, 'Before', ship(600, 100, -0.6, INK, SOFT))}<path d="M40 154H680M40 340H680" stroke="${GREY}" stroke-width="1.5"/>${row(240, 'The jump: two Stargazers', `${ship(210, 264, -0.6, INK, SOFT)}${ghost(600, 264, -0.6)}${arrow(520, 264, 300, 264, { color: AMBER, dash: '10 7' })}${text(210, 322, 'really here', { size: 22 })}${text(600, 322, 'old light', { size: 22, fill: DEEP })}`)}${row(420, 'One second later', `${ship(210, 444, -0.6, INK, SOFT)}${text(210, 502, 'phasers, torpedoes', { size: 22 })}`)}`));
+  }
+}
