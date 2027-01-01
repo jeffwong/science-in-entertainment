@@ -3,8 +3,10 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type Post = CollectionEntry<'posts'>;
 export type Group = { kind: 'shows' | 'topics'; name: string; slug: string; posts: Post[] };
 
-// Drafts show while writing (npm run dev) and in previews (SHOW_DRAFTS=true), never on the live site.
-const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === 'true';
+// Drafts show while writing (npm run dev), with SHOW_DRAFTS=true, and in Cloudflare's builds of
+// any branch except main. The live site is built from main, so it never has them.
+const branch = process.env.WORKERS_CI_BRANCH;
+const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === 'true' || (!!branch && branch !== 'main');
 
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('posts', ({ data }) => showDrafts || !data.draft);

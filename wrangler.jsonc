@@ -1,0 +1,8 @@
+{
+  // Hosting settings for Cloudflare Workers
+  "name": "science-in-entertainment",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}
