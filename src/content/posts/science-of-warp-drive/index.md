@@ -115,7 +115,7 @@ In a sense, the Sun is a very large, very lazy warp coil.
 
 A warp bubble needs more than a bend. Space has to shrink ahead of it and grow behind it. Can space grow?
 
-It's doing so right now. In 1929, Edwin Hubble [reported](https://pmc.ncbi.nlm.nih.gov/articles/PMC4371983) that the farther away a galaxy is, the faster it's moving away from us. We now know why. The universe is expanding, which means that the space between distant galaxies keeps growing. The galaxies aren't flying through space. There's just more and more space between them.
+It's doing so right now. In 1929, Edwin Hubble made [a famous discovery](https://pmc.ncbi.nlm.nih.gov/articles/PMC4371983): the farther away a galaxy is, the faster it's moving away from us. We now know why. The universe is expanding, which means that the space between distant galaxies keeps growing. The galaxies aren't flying through space. There's just more and more space between them.
 
 ![Five galaxies sitting in five squares, shown earlier and later. The squares have doubled in width and the galaxies have stayed the same size](./expansion.svg)
 *No galaxy leaves its square, but every distance has doubled.*
