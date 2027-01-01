@@ -79,11 +79,17 @@ save('science-of-warp-drive', 'starlight', svg(720, 400, `<rect width="720" heig
   save('science-of-warp-drive', 'expansion', svg(720, 420, `<rect width="720" height="420" fill="${PAPER}"/>${text(360, 52, 'Earlier')}${row(74, 64)}${text(360, 226, 'Later')}${row(248, 128)}${text(104, 358, 'Us', { fill: DEEP })}${text(360, 396, 'Same squares, same galaxies, more space', { fill: '#5c6570' })}`));
 }
 
-// Three ways to cross the same twelve squares of space.
+// One warp trip in three moments, then the fold, which skips the trip.
 {
-  const strip = (y, widths) => { let x = 60, s = ''; for (const w of widths) { s += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="64" fill="#fff" stroke="${GREY}" stroke-width="1.5"/>`; x += w; } return s; };
   const star = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#e0a25c" stroke="${INK}" stroke-width="2"/>`;
-  const head = (y, a, b) => text(60, y, a, { anchor: 'start', size: 27 }) + text(60, y + 32, b, { anchor: 'start', size: 23, fill: '#5c6570' });
+  const S = 46, WIDE = 92, TIGHT = [14, 20, 28], BUBBLE = 90;
+  const trip = (y, label, behind, ahead) => {
+    let x = 60, s = text(60, y - 14, label, { anchor: 'start' });
+    const box = (w, fill = '#fff') => { s += `<rect x="${x}" y="${y}" width="${w}" height="64" fill="${fill}" stroke="${GREY}" stroke-width="1.5"/>`; x += w; };
+    box(40); behind.forEach((w) => box(w)); const bx = x; box(BUBBLE, '#cfe0f2'); ahead.forEach((w) => box(w)); box(40);
+    return `${s}<circle cx="80" cy="${y + 32}" r="13" fill="${DEEP}"/>${star(640, y + 32)}${ship(bx + 43, y + 32, 0.4, INK, '#5c6570')}`;
+  };
+  save('science-of-warp-drive', 'trip', svg(720, 430, `<rect width="720" height="430" fill="${PAPER}"/>${trip(58, 'Leaving home', [], [...TIGHT, ...Array(8).fill(S)])}${trip(172, 'Halfway', [S, S, S, WIDE], [...TIGHT, S, S, S])}${trip(286, 'Arriving', [...Array(6).fill(S), WIDE], TIGHT)}${text(60, 398, 'Home', { anchor: 'start', fill: DEEP })}${text(660, 398, 'Star', { anchor: 'end' })}`));
   // The folded sheet: a side profile, pushed back along a depth direction.
   const prof = []; for (let x = 520; x >= 230; x -= 58) prof.push([x, 530]); for (let k = 1; k < 24; k++) { const a = (k / 24) * Math.PI; prof.push([230 - 62 * Math.sin(a), 592 - 62 * Math.cos(a)]); } for (let x = 230; x <= 520; x += 58) prof.push([x, 654]);
   const back = ([x, y]) => `${x + 96} ${y - 46}`, last = prof.length - 1;
@@ -93,7 +99,7 @@ save('science-of-warp-drive', 'starlight', svg(720, 400, `<rect width="720" heig
     return `<path d="M${run.join('L')}L${run.map(back).reverse().join('L')}z" fill="#fff"/><path d="M${run.join('L')}M${run.map(back).join('L')}${rules}" fill="none" stroke="${GREY}" stroke-width="1.5"/>`;
   };
   const mid = 8; // where the curved end turns out of sight
-  save('science-of-warp-drive', 'three-ways', svg(720, 700, `<rect width="720" height="700" fill="${PAPER}"/>${head(44, 'Ordinary engines', 'Cross every square, slower than light')}${strip(98, Array(12).fill(50))}<path d="M140 130h470" stroke="${DEEP}" stroke-width="3" stroke-dasharray="9 7"/>${ship(98, 130, 0.38, INK, '#5c6570')}${star(636, 130)}${head(222, 'Warp', 'Stretch the squares behind, squeeze the ones ahead')}${strip(276, [...Array(5).fill(74), 90, ...Array(6).fill(140 / 6)])}${ship(472, 308, 0.4, INK, '#5c6570')}${star(636, 308)}${head(400, 'Fold', 'Bend the sheet and step across the gap')}${sheet(mid, last)}${sheet(0, mid)}${star(440, 631)}<path d="M440 522v86" stroke="${DEEP}" stroke-width="4"/><path d="M430 596l10 20 10-20z" fill="${DEEP}"/>${ship(440, 507, 0.38, INK, '#5c6570')}`));
+  save('science-of-warp-drive', 'fold', svg(720, 330, `<rect width="720" height="330" fill="${PAPER}"/><g transform="translate(-10 -400)">${sheet(mid, last)}${sheet(0, mid)}${star(440, 631)}<path d="M440 522v86" stroke="${DEEP}" stroke-width="4"/><path d="M430 596l10 20 10-20z" fill="${DEEP}"/>${ship(440, 507, 0.38, INK, '#5c6570')}${text(462, 576, 'Shortcut', { anchor: 'start', fill: DEEP })}</g>${text(300, 300, 'The long way around', { fill: '#5c6570' })}`));
 }
 
 // 2. Two suns cover and orbit figure.

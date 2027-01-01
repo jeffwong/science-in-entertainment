@@ -11,36 +11,53 @@ draft: true
 
 "Engage." The stars stretch into streaks, and the Enterprise is on its way to another solar system. By the next scene, it has arrived.
 
-It looks like a ship with a very powerful engine. But no engine, however powerful, could make that trip by pushing harder. Warp drive rests on a stranger idea: leave the ship alone and change the space around it.
+It looks like a ship with a very powerful engine. But no engine could make that trip by pushing harder. Warp drive rests on a stranger idea: leave the ship alone and move the space around it.
 
-That idea has real physics behind it. To see how much, we need to know why ordinary speed won't do, what Star Trek says it does instead, and what Einstein worked out about space itself.
+Could space really do that? We'll take it one step at a time:
 
-## Why not just go faster?
+1. Why can't a ship simply go faster than light?
+2. What does warp drive do instead?
+3. Can space really bend?
+4. Can space carry something away faster than light?
+5. Could a ship make that happen on purpose?
 
-Space is very big. Alpha Centauri, the nearest star system to ours, is 4.37 light-years away, so even light takes more than four years to get there. Voyager 1, the most distant spacecraft we've ever launched, moves at about 17 kilometers per second. At that speed the trip would take more than 70,000 years.
+## 1. Why not just go faster?
 
-A better engine only helps up to a point. In everyday life, if you keep pushing something, it keeps speeding up. Near the speed of light, that stops working. Each extra bit of speed costs more energy than the last:
+Start with how far apart the stars are. The nearest star system to ours, Alpha Centauri, is 4.37 light-years away. A light-year is the distance light covers in a year, so even light needs more than four years to get there. Voyager 1, the most distant spacecraft we've launched, moves at about 17 kilometers per second. At that speed, the trip would take more than 70,000 years.
 
-| Speed, compared with light | Energy to get 1 kilogram there |
+So we need to go faster. The trouble is that the universe has a speed limit, and it's the speed of light.
+
+Einstein worked this out in 1905, in his theory of special relativity. At everyday speeds, a steady push makes you steadily faster. Close to the speed of light, the same push gains you less and less. Here is how the energy adds up for a ship of any size:
+
+| Speed | Energy needed |
 | --- | --- |
-| 90% | 1.2 × 10¹⁷ joules |
-| 99% | 5.5 × 10¹⁷ joules |
-| 99.9% | 1.9 × 10¹⁸ joules |
-| 99.99% | 6.3 × 10¹⁸ joules |
+| 90% of light speed | Call this 1 |
+| 99% | 5 times as much |
+| 99.9% | 17 times as much |
+| 99.99% | 54 times as much |
 
-Every 9 you add roughly triples the bill, and reaching 100% would take an infinite amount. This comes from Einstein's special relativity, and nothing with mass gets around it.
+The energy keeps climbing and you never arrive. Reaching 100% would take an infinite amount.
 
-There's a second problem. Close to light speed, time on the ship runs slow compared with time at home. A crew could fly out for a few months and come back to find that everyone they knew had died long ago. That would make it hard to run a Starfleet.
+Going *almost* that fast has a cost too, because time slows down for fast travelers. Spend one year on a ship at 99.99% of light speed, and about 70 years go by at home. It would be hard to run a Starfleet if every mission outlasted the admirals.
 
-## What Star Trek does instead
+**So far:** pushing a ship harder will never get it past light, and even getting close would leave the crew out of step with home.
 
-The episodes are full of warp cores, warp fields and warp bubbles, but the characters rarely stop to explain them. The fuller explanation comes from the people who worked behind the scenes.
+## 2. What warp drive does instead
 
-André Bormanis, a science consultant on Deep Space Nine and Voyager, [laid it out in 1996](https://tms.org/pubs/journals/jom/9606/bormanis-9606.html). Matter and antimatter react to make a hot, electrically charged gas called plasma. The plasma is pumped through coils in the nacelles, the two long pods on the ship. The coils bend the space around them, and the ship rides along in a wave of warped space.
+Star Trek's answer is to stop pushing the ship and change the space around it.
 
-Then comes the important part: "Within the warp field, however, the starship does not exceed the local speed of light."
+Picture space as a strip of squares, with home at one end and a star at the other. An ordinary ship has to cross the squares one by one. A ship at warp sits still in a square of its own, called a warp bubble. Just ahead of the bubble, space shrinks. Just behind it, space grows.
 
-So a warp factor isn't a speed in the usual sense. It tells you how quickly the trip gets done, while the ship itself never outruns the light beside it. Here is how long the trip to Alpha Centauri would take, using [the show's two warp scales](https://memory-alpha.fandom.com/wiki/Warp_factor):
+![A strip of squares shown at three moments. The ship stays in its own blue square. Squares just ahead of it are squeezed and the square just behind is stretched, and the ship's square gets closer to the star each time](./trip.svg)
+*One trip at warp. The blue square is the bubble, and the ship never moves inside it.*
+
+With less and less space ahead and more and more behind, the bubble ends up at the star. Once it has passed, the squares go back to normal.
+
+The characters rarely stop to explain this, but the people behind the scenes have. André Bormanis, a science consultant on Deep Space Nine and Voyager, [wrote in 1996](https://tms.org/pubs/journals/jom/9606/bormanis-9606.html) that the ship's warp coils bend the space around it. Those are inside the nacelles, the two long pods on the Enterprise. Bormanis added: "Within the warp field, however, the starship does not exceed the local speed of light."
+
+"Local" is the important word. If you shone a flashlight forward inside the bubble, the beam would still race ahead of you. The ship never outruns light *in its own patch of space*. It only reaches the star sooner than light that took the ordinary route.
+
+That's why a warp factor isn't a speed in the usual sense. It tells you how quickly the trip gets done. Here is the trip to Alpha Centauri on [the shows' two warp scales](https://memory-alpha.fandom.com/wiki/Warp_factor):
 
 | Warp factor | Original series | Next Generation |
 | --- | --- | --- |
@@ -48,95 +65,90 @@ So a warp factor isn't a speed in the usual sense. It tells you how quickly the 
 | 5 | 13 days | 7.5 days |
 | 9 | 2.2 days | 25 hours |
 
-## Warping space and folding space
+**So far:** warp drive only works if space can change shape. That part isn't made up.
 
-People often say that warp drive "folds" space. Folding is a good picture of a shortcut, but it's a slightly different trick. Imagine space as a long strip of squares, with your ship at one end and a star at the other.
-
-![Three strips of space. On the first, a ship crosses twelve equal squares. On the second, squares behind the ship are stretched and squares ahead are squeezed. On the third, the sheet is folded so that the ship sits directly above the star](./three-ways.svg)
-*Three ways to reach the same star.*
-
-- **Warping** squeezes the squares in front of you and stretches the ones behind. You still travel along the strip, but there's less of it ahead.
-- **Folding** bends the whole strip until the two ends are close together. Then you hop across and skip everything in between.
-
-In real physics, a shortcut of the second kind is called a wormhole. Einstein and Nathan Rosen described one in 1935, although nobody has ever found one. The station in Deep Space Nine sits beside one.
-
-Star Trek has used folding too. In the Next Generation episode "The High Ground," rebels move around with a [folded-space transporter](https://memory-alpha.fandom.com/wiki/Folded-space_transporter), which slowly poisons the people who use it.
-
-Both tricks need the same thing to be true. Space has to be something you can bend.
-
-## Space really does bend
+## 3. Space really does bend
 
 For a long time, scientists thought of space as an empty stage. Things happened on it, but the stage itself never changed.
 
-In 1915, Einstein's general relativity threw that out. Space and time form a single thing, called spacetime, and anything with mass or energy changes its shape. What we call gravity is the result.
+In 1915, Einstein replaced that idea with a new one, called general relativity. It says that matter bends the space around it, and that this bending is what we feel as gravity.
 
-This is where the fabric comes in. Picture a stretched sheet with a heavy ball resting on it. The ball makes a dent. Roll a marble nearby and its path curves, because the surface it's rolling on is curved.
+This is why people compare space to a fabric. Picture a stretched sheet with a heavy ball resting on it. The ball makes a dent. Roll a marble past it, and the marble's path curves, because the surface under it is curved.
 
-![A grid like a stretched sheet, sinking into a deep dent under the Sun, with a planet circling on the slope of the dent](./dent.svg)
+![A grid like a stretched sheet, sinking into a dent under the Sun, with a planet circling on the slope of the dent](./dent.svg)
 *The Sun bends the space around it, and the planets follow the curve.*
 
-The picture has limits. Real space isn't a flat sheet, and there's nothing underneath it. Time bends as well, which a sheet can't show. But the main point holds: matter shapes space, and the shape of space tells things how to move.
+The sheet is only a picture. Real space has three dimensions, not two, and nothing is holding it up from below. But the main idea is right: matter bends space, and bent space steers whatever moves through it.
 
-We know this because we've measured it.
+How do we know? We can watch it happen to light. A beam of light always takes the straightest path it can. If the space near the Sun is bent, light passing by should curve.
 
-**Starlight bends.** If space curves near the Sun, light passing close by should curve too. During a solar eclipse in 1919, when the Moon blocked the Sun's glare, astronomers photographed the stars around it. The stars [appeared slightly out of place](https://www.esa.int/Science_Exploration/Space_Science/Relativity_and_the_1919_eclipse), by about the amount Einstein had predicted. It was a tiny shift, like the width of a human hair seen from 10 meters away.
+The Sun is usually too bright to see stars near it. But during an eclipse in 1919, astronomers photographed them, and the stars [appeared slightly out of place](https://www.esa.int/Science_Exploration/Space_Science/Relativity_and_the_1919_eclipse), by about the amount Einstein had predicted. The shift was tiny, like the width of a human hair seen from 10 meters away.
 
 ![A star's light curves as it passes the Sun on its way to Earth, so the star seems to sit farther from the Sun than it really is](./starlight.svg)
-*The bend is greatly exaggerated here.*
+*The star's light bends around the Sun, so we see the star in the wrong place. The bend is greatly exaggerated here.*
 
-**Clocks disagree.** Gravity is weaker up where GPS satellites orbit, so time runs faster there. Add the effect of the satellites' speed, and their clocks gain [about 38 millionths of a second a day](https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps). If engineers ignored that, GPS positions would drift by about 10 kilometers every day.
+Time bends too. Einstein found that space and time are parts of one thing, called spacetime, and that clocks run faster where gravity is weaker. The clocks on GPS satellites, high above Earth, gain [about 38 millionths of a second a day](https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps). If engineers didn't correct for that, your phone's location would drift by about 10 kilometers every day.
 
-**Space ripples.** In 2015, the LIGO detectors [picked up a wave in spacetime](https://www.ligo.caltech.edu/news/ligo20160211) from two black holes that crashed together 1.3 billion years ago. As such a wave passes, distances stretch and shrink. Across LIGO's 4-kilometer arms, the change is [far smaller than a proton](https://www.ligo.caltech.edu/page/facts).
+**So far:** space can bend. Warp drive also needs it to stretch and shrink.
 
-## Can space move faster than light?
+## 4. Space can stretch, even faster than light
 
-Bending is one thing. Star Trek needs space to carry a ship away faster than light, and that sounds like cheating.
+We've seen that happen as well. In 2015, a pair of giant detectors called LIGO [picked up a ripple in spacetime](https://www.ligo.caltech.edu/news/ligo20160211) from two black holes that had crashed together 1.3 billion years ago. As the ripple passed through Earth, it stretched and squeezed space by [far less than the width of a proton](https://www.ligo.caltech.edu/page/facts) over several kilometers.
 
-But space is already doing something like it. The universe is expanding, which means that the space between distant galaxies is growing. The galaxies aren't flying through space like shrapnel. There's just more and more space between them.
+That's a very small stretch. For a big one, look at the whole universe. It's expanding, which means that the space between distant galaxies is growing. The galaxies aren't flying apart *through* space. There's just more and more space between them.
 
 ![Five galaxies sitting in five squares, shown earlier and later. The squares have doubled in width and the galaxies have stayed the same size](./expansion.svg)
-*Nothing crosses a square, but every distance has doubled.*
+*No galaxy leaves its square, but every distance has doubled.*
 
-The farther away a galaxy is, the more growing space lies between us and it, so the faster it recedes. Beyond about 14 billion light-years, galaxies are receding from us [faster than light](https://arxiv.org/abs/astro-ph/0310808).
+Look at the galaxy next to ours in the picture, and then at the one on the far right. The far one has moved much farther away in the same time, because there are more growing squares in between. The more distant a galaxy is, the faster it recedes. Beyond about 14 billion light-years, galaxies are receding from us [faster than light](https://arxiv.org/abs/astro-ph/0310808).
 
-Einstein's speed limit is still safe. It says that nothing can overtake a beam of light passing right beside it, and no galaxy does. The limit is on travel *through* space. It doesn't cover how fast space itself can stretch.
+Doesn't that break the speed limit from step 1? It doesn't, and a moving walkway at an airport shows why. Suppose there's a rule that nobody may walk faster than 5 kilometers per hour. Step onto the walkway and you'll pass people on the floor at 9, and you still haven't broken the rule. The rule is about walking, and the walkway is doing the rest.
 
-That's the loophole that warp drive needs.
+Einstein's limit works the same way. Nothing can move *through* space faster than light. The limit doesn't say how fast space itself can stretch, and that's the loophole warp drive needs.
 
-## The physicist who did the math
+**So far:** space can bend, stretch and carry things apart faster than light. The last question is whether a ship could do it on purpose.
 
-In 1994, a physicist named Miguel Alcubierre asked whether a ship could use that loophole on purpose. Alcubierre was a Star Trek fan, and later [told William Shatner in an email](https://en.wikipedia.org/wiki/Alcubierre_drive) that the show's term had directly inspired the work.
+## 5. The fan who did the math
 
-Alcubierre's [paper](https://arxiv.org/abs/gr-qc/0009013) starts with the expanding universe, then shrinks the idea to the size of a ship. Make space expand behind the ship, and make it contract in front. The ship sits in a calm bubble in the middle and gets carried along.
+In 1994, a physicist named Miguel Alcubierre set out to answer that. Alcubierre was a Star Trek fan, and later [told William Shatner in an email](https://en.wikipedia.org/wiki/Alcubierre_drive) that the show's "warp drive" had directly inspired the work.
+
+Alcubierre's [paper](https://arxiv.org/abs/gr-qc/0009013) starts with the expanding universe and shrinks the idea down to the size of a ship. Make space expand behind the ship and contract in front of it. In effect, the ship brings its own moving walkway.
 
 ![Diagram of a ship in a bubble, with grid lines spread apart behind it and squeezed together ahead of it](./bubble.svg)
-*The ship rests inside its bubble while the space around it does the work.*
+*Alcubierre's bubble, simplified. It's the strip of squares from step 2, drawn in two dimensions.*
 
-The picture at the top of this post is drawn from Alcubierre's equations. The ridge behind the ship is where space expands, and the trough ahead is where it contracts.
+This fits Einstein's equations of general relativity. The picture at the top of the post is drawn from Alcubierre's math: the ridge is where space expands, and the trough is where it contracts.
 
-The equations also fix two things that the show needs fixed:
+It also solves two problems for the crew:
 
-- **Nobody gets flattened.** The crew would feel no push at all, even as the bubble picked up speed. They'd be floating, like astronauts in orbit.
-- **Clocks stay in step.** Time in the middle of the bubble passes at the same rate as time back home, so the crew can return to the same friends they left.
+- **Nobody gets flattened.** Jumping to that kind of speed in an ordinary ship would crush everyone against the back wall. In the bubble, the crew would feel no push at all. They'd float, like astronauts in orbit.
+- **Clocks stay in step.** The ship isn't racing through its own patch of space, so its time doesn't slow down as it did in step 1. A week on the ship is a week at home.
 
-Alcubierre wrote that this "just begs to be given the familiar name" from science fiction: warp drive.
+Alcubierre wrote that the idea "just begs to be given the familiar name" from science fiction: warp drive.
 
 ## So why don't we have one?
 
-The equations tell you what shape space needs to be. They also tell you what it would take to bend it that way, and here the news is bad.
+Einstein's equations work in both directions. Tell them what matter and energy you have, and they give you the shape of space. Tell them the shape you want, and they give you the matter and energy you'd need. For a warp bubble, that shopping list is bad news.
 
-**It needs negative energy.** Everything we know how to gather in bulk, from rocks to starlight, has positive energy and bends space the way the Sun does. A warp bubble needs the opposite. Quantum physics allows traces of negative energy in special cases, such as the gap between two metal plates placed extremely close together. Nobody knows how to collect a useful amount.
+**It needs negative energy.** Everything around us, from rocks to starlight, has positive energy, and its gravity pulls things together. A warp bubble needs energy that does the opposite. Physics allows traces of it in special cases, such as the gap between two metal plates placed extremely close together. Nobody knows how to collect a useful amount.
 
-**It needs a lot of it.** Early estimates for a ship-sized bubble came to more than the mass of the entire visible universe. In 1999, Chris Van Den Broeck [found a different shape](https://arxiv.org/abs/gr-qc/9905084) that brought it down to a few times the mass of the Sun. That's a huge improvement, and still hopeless.
+**It needs a lot of it.** Early estimates for a ship-sized bubble came to more than the mass of the entire visible universe. In 1999, Chris Van Den Broeck [found a different shape](https://arxiv.org/abs/gr-qc/9905084) that brought the amount down to a few times the mass of the Sun. That's a huge improvement, and still hopeless.
 
-**You may not be able to steer.** In a bubble moving faster than light, a signal from the ship could never reach the front edge. The captain could say "all stop," and the bubble wouldn't hear it.
+**You may not be able to steer.** Any signal from the ship to the front of the bubble can travel no faster than light, and at warp, the front edge is pulling away faster than that. The captain could say "all stop," and the bubble would never get the message.
 
 Physicists are still working on it. In 2024, a team [described a warp bubble](https://arxiv.org/abs/2405.02709) that needs no negative energy at all. The catch is that it has to stay slower than light, and it can't get itself moving.
 
+## Isn't that "folding" space?
+
+People often say that warp drive folds space. Folding is a different shortcut. In a fold, you don't shrink the space ahead. You bend the whole strip until its two ends are close together, then hop across the gap.
+
+![A strip of space bent into a U shape, so that a ship on the top end sits directly above a star on the bottom end, with an arrow labeled Shortcut between them](./fold.svg)
+*Folding skips the trip. Warping shortens it.*
+
+Physicists call a tunnel like that a wormhole. Einstein's equations allow for them too, but nobody has ever found one. Star Trek uses both ideas. The station in Deep Space Nine sits beside a wormhole, and in the Next Generation episode "The High Ground," rebels get around with a [folded-space transporter](https://memory-alpha.fandom.com/wiki/Folded-space_transporter) that slowly damages their bodies.
+
 ## What Star Trek got right
 
-Warp drive is fiction. The special coils are invented, and so is "subspace," the extra layer of space that the show uses to fill the gaps.
-
-But the heart of it is sound. Space isn't an empty stage. It bends, it ripples and it stretches, and Einstein's speed limit doesn't say how fast it can do that. Star Trek put a warp drive on television in the 1960s, and one of its fans grew up to find the equations.
+The coils and the antimatter engines that power them are fiction. But the idea at the heart of warp drive holds up. Space isn't an empty stage. It bends and it stretches, and Einstein's speed limit doesn't say how fast it can do that. Star Trek put warp drive on television in the 1960s, and one of its fans grew up to find the equations.
 
 The next time the stars turn to streaks, try watching it the other way around. The ship is sitting still, and space is doing the moving.
