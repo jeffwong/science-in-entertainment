@@ -6,7 +6,6 @@ show: Star Trek
 topics: [Physics, Lasers]
 cover: ./cover.svg
 coverAlt: A beam of waves crossing a dark sea of ripples at an angle, passing just behind a small ship
-draft: true
 ---
 
 The year is 2355, and the starship Stargazer is losing. A ship nobody recognizes has come out of nowhere and hit it twice. The shields are nearly gone. The attacker is coming back to finish the job.
