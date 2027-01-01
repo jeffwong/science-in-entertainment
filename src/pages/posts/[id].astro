@@ -1,0 +1,34 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { formatDate, getPosts, readingTime, slug } from '../../posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, more: [...posts.slice(i + 1), ...posts.slice(0, i)].slice(0, 2) },
+  }));
+}
+const { post, more } = Astro.props;
+const { title, description, date, updated, show, topics, cover, coverAlt, draft } = post.data;
+const { Content } = await render(post);
+const og = await getImage({ src: cover, format: 'png', width: 1200, height: 630, fit: 'cover' });
+---
+<Base title={title} description={description} image={og.src} article={{ date, updated }} noindex={draft}>
+  <article>
+    <header class="head post">
+      <div class="wrap">
+        <p class="meta"><a class="show" href={`/shows/${slug(show)}/`}>{show}</a>{draft && <span class="draft">Draft</span>}</p>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <p class="meta"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>{updated && <> · Updated {formatDate(updated)}</>} · {readingTime(post.body)}</p>
+      </div>
+    </header>
+    <div class="cover"><Image src={cover} alt={coverAlt} loading="eager" /></div>
+    <div class="prose"><Content /></div>
+    <p class="tags">{topics.map((t) => <a href={`/topics/${slug(t)}/`}>{t}</a>)}</p>
+  </article>
+  {more.length > 0 && <section class="wrap list"><h2>Keep reading</h2><div class="grid">{more.map((p) => <PostCard post={p} />)}</div></section>}
+</Base>

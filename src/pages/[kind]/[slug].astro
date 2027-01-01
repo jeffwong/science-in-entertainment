@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, groups } from '../../posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return [...groups(posts, 'shows'), ...groups(posts, 'topics')].map((group) => ({
+    params: { kind: group.kind, slug: group.slug }, props: { group },
+  }));
+}
+const { group } = Astro.props;
+---
+<Base title={group.name} description={`Posts about ${group.name}.`}>
+  <section class="head"><div class="wrap"><h1>{group.name}</h1><p><a href="/browse/">All shows and topics</a></p></div></section>
+  <div class="wrap list"><div class="grid">{group.posts.map((post) => <PostCard post={post} level="h2" />)}</div></div>
+</Base>

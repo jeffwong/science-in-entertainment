@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="About" description={`About ${site.name}.`}>
+  <section class="head"><div class="wrap"><h1>About</h1></div></section>
+  <div class="prose">
+    <p>{site.name} looks at the science in TV shows and films: what they get right, what they bend, and what the real version looks like.</p>
+    <p>It's written by {site.author}, for fun. You don't need a science background to read it.</p>
+  </div>
+</Base>

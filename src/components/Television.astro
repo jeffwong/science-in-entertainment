@@ -1,0 +1,43 @@
+---
+// The home page illustration: a television in the desert with a planet too big for its screen.
+const stars = [[150,150,3],[205,118,2],[262,140,2.5],[330,112,2],[402,150,3],[428,205,2],[140,230,2],[172,300,3],[415,300,2.5],[240,322,2],[350,325,2],[128,182,1.6],[300,98,1.6]];
+---
+<svg class="tv" viewBox="0 0 600 560" role="img" aria-label="A retro television standing in desert dunes, with a ringed planet bursting out of its screen">
+  <defs>
+    <linearGradient id="tv-body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1fb3a4"/><stop offset="1" stop-color="#0d7f7c"/></linearGradient>
+    <linearGradient id="tv-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1d0a2b"/><stop offset="1" stop-color="#5a1f66"/></linearGradient>
+    <linearGradient id="tv-planet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9d3c"/></linearGradient>
+    <clipPath id="tv-screen"><rect x="96" y="84" width="362" height="268" rx="54"/></clipPath>
+    <clipPath id="tv-ball"><circle cx="292" cy="222" r="96"/></clipPath>
+  </defs>
+  <ellipse cx="330" cy="528" rx="262" ry="20" fill="#5b1740" opacity=".45"/>
+  <g stroke="#2a1038" stroke-width="7" stroke-linecap="round"><path d="M300 52 196 -18M316 52 436 -34"/></g>
+  <circle cx="196" cy="-18" r="10" fill="#ffd23f"/><circle cx="436" cy="-34" r="10" fill="#ffd23f"/>
+  <path d="M258 54a50 34 0 0 1 100 0z" fill="#2a1038"/>
+  <path d="M130 400 96 528h18l58-128zM470 400l34 128h-18l-58-128z" fill="#2a1038"/>
+  <rect x="46" y="44" width="516" height="372" rx="62" fill="url(#tv-body)"/>
+  <path d="M500 44c34 0 62 28 62 62v248c0 34-28 62-62 62H108c-34 0-62-28-62-62v-12c6 28 31 46 62 46h384c26 0 44-20 44-46V96c0-24-14-44-36-52z" fill="#075e60" opacity=".55"/>
+  <path d="M104 56h390" stroke="#8ff0dd" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <rect x="80" y="68" width="394" height="300" rx="68" fill="#f6ead2"/>
+  <rect x="96" y="84" width="362" height="268" rx="54" fill="url(#tv-sky)"/>
+  <g clip-path="url(#tv-screen)">
+    {stars.map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="#fff"/>)}
+    <path d="M80 330c90-44 190-32 250-10s110 14 150-8v60H80z" fill="#c43a6b"/>
+    <path d="M96 84h150L150 352H96z" fill="#fff" opacity=".06"/>
+  </g>
+  <g transform="rotate(-16 292 222)">
+    <path d="M70 222a222 50 0 0 1 444 0" fill="none" stroke="#ff6f59" stroke-width="20"/>
+  </g>
+  <circle cx="292" cy="222" r="96" fill="url(#tv-planet)"/>
+  <g clip-path="url(#tv-ball)">
+    <path d="M180 190c70 22 150 0 220-30v26c-70 32-150 50-220 28zM180 262c80 22 160-4 220-34v16c-70 36-150 54-220 34z" fill="#f2683c" opacity=".55"/>
+    <path d="M330 110c70 60 60 180-50 214h130V110z" fill="#a8326a" opacity=".45"/>
+  </g>
+  <g transform="rotate(-16 292 222)">
+    <path d="M70 222a222 50 0 0 0 444 0" fill="none" stroke="#ff8a6b" stroke-width="20"/>
+    <path d="M62 226a230 58 0 0 0 460 0" fill="none" stroke="#ffe9c9" stroke-width="5"/>
+  </g>
+  <g fill="#f6ead2"><circle cx="516" cy="146" r="22"/><circle cx="516" cy="330" r="14"/></g>
+  <path d="M516 146V128" stroke="#2a1038" stroke-width="6" stroke-linecap="round"/>
+  <path d="M500 362h32M500 374h32M500 386h32" stroke="#064b4d" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import Television from '../components/Television.astro';
+import { getPosts, groups } from '../posts';
+import { site } from '../site';
+const posts = await getPosts();
+const [first, ...rest] = posts;
+const shows = groups(posts, 'shows');
+---
+<Base>
+  <section class="hero">
+    <svg class="land" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120c180-70 330-50 520 0s420 60 920-60v240H0z" fill="#ef4f6b"/>
+      <path d="M0 190c260-80 480-20 700 10s480 0 740-70v170H0z" fill="#b92f66"/>
+      <path d="M0 250c300-60 560-10 800 0s460-20 640-50v100H0z" fill="#7a1f5c"/>
+    </svg>
+    <div class="wrap">
+      <div class="say"><h1>{site.tagline}</h1><p>{site.description}</p></div>
+      <Television />
+    </div>
+  </section>
+  <section class="wrap list">
+    <h2>Latest posts</h2>
+    {first ? <PostCard post={first} big /> : <p>The first post is on its way.</p>}
+    {rest.length > 0 && <div class="grid">{rest.map((post) => <PostCard post={post} />)}</div>}
+  </section>
+  {shows.length > 0 && (
+    <section class="band">
+      <div class="wrap"><h2>Pick a show</h2>
+        <ul class="bigs">{shows.map((g) => <li><a href={`/shows/${g.slug}/`}>{g.name}</a></li>)}</ul>
+      </div>
+    </section>
+  )}
+</Base>
