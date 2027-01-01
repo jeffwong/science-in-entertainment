@@ -31,7 +31,7 @@ const ship = (x, y, s, fill, shade) =>
   const tone = (z) => { const t = Math.min(1, Math.abs(z) / 1.5); return z < 0 ? mix([22, 28, 36], [38, 92, 150], t) : mix([22, 28, 36], [150, 160, 172], t); };
   let out = '', last = '';
   for (const c of cells) { const t = tone(c.z); if (t !== last) { out += `${last && '"/>'}<path fill="${t}" d="`; last = t; } out += c.d; }
-  save('could-a-warp-drive-work', 'cover', svg(1200, 630, `<rect width="1200" height="630" fill="${DARK}"/><g stroke="${PALE}" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round">${out}"/></g>${ship(600, 318, 0.62, '#fff', '#aeb9c5')}`));
+  save('science-of-warp-drive', 'cover', svg(1200, 630, `<rect width="1200" height="630" fill="${DARK}"/><g stroke="${PALE}" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round">${out}"/></g>${ship(600, 318, 0.62, '#fff', '#aeb9c5')}`));
 }
 
 // Warp bubble figure: the same idea, seen from the side.
@@ -45,7 +45,55 @@ const ship = (x, y, s, fill, shade) =>
   const line = (fn) => { for (let k = 0; k <= 80; k++) { const [x, y] = bend(...fn(k / 80)); d += `${k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; } };
   for (let x = -36; x <= 756; x += 36) line((t) => [x, t * 360]);
   for (let y = 18; y < 360; y += 36) line((t) => [-36 + t * 792, y]);
-  save('could-a-warp-drive-work', 'bubble', svg(720, 440, `<rect width="720" height="440" fill="${PAPER}"/><g transform="translate(0 30)"><path d="${d}" fill="none" stroke="${GREY}" stroke-width="1.5"/></g><path d="M0 0h720v62H0zM0 368h720v72H0z" fill="${PAPER}"/><ellipse cx="360" cy="210" rx="120" ry="72" fill="#fff" stroke="${DEEP}" stroke-width="3"/>${ship(352, 210, 0.8, INK, '#5c6570')}${text(150, 42, 'Space expands')}${text(570, 42, 'Space contracts')}${text(360, 410, 'Flat space inside: the ship coasts')}<path d="M360 380V284" stroke="${INK}" stroke-width="1.5"/><path d="M500 210h130" stroke="${DEEP}" stroke-width="4"/><path d="M626 197l30 13-30 13z" fill="${DEEP}"/>`));
+  save('science-of-warp-drive', 'bubble', svg(720, 440, `<rect width="720" height="440" fill="${PAPER}"/><g transform="translate(0 30)"><path d="${d}" fill="none" stroke="${GREY}" stroke-width="1.5"/></g><path d="M0 0h720v62H0zM0 368h720v72H0z" fill="${PAPER}"/><ellipse cx="360" cy="210" rx="120" ry="72" fill="#fff" stroke="${DEEP}" stroke-width="3"/>${ship(352, 210, 0.8, INK, '#5c6570')}${text(150, 42, 'Space expands')}${text(570, 42, 'Space contracts')}${text(360, 410, 'Flat space inside: the ship coasts')}<path d="M360 380V284" stroke="${INK}" stroke-width="1.5"/><path d="M500 210h130" stroke="${DEEP}" stroke-width="4"/><path d="M626 197l30 13-30 13z" fill="${DEEP}"/>`));
+}
+
+// Warp drive post: a heavy ball's dent in a sheet of space, with a planet circling in it.
+{
+  const X = 7.2, Y = 5.4, K = 52, T = 0.74, CX = 360, CY = 212;
+  const z = (r) => -4.4 / Math.sqrt(r * r + 0.9);
+  const at = (x, y, h = z(Math.hypot(x, y))) => [CX + x * K, CY + y * K * Math.sin(T) - h * K * 0.72 * Math.cos(T)];
+  const pt = (a) => a.map((n) => n.toFixed(1)).join(' ');
+  const N = 84, M = 60, px = (i, j) => pt(at(-X + (2 * X * i) / N, -Y + (2 * Y * j) / M));
+  let d = '';
+  for (let j = 0; j < M; j += 3) for (let i = 0; i < N; i += 3) {
+    const e = []; for (let k = 0; k < 3; k++) e.push(px(i + k, j)); for (let k = 0; k < 3; k++) e.push(px(i + 3, j + k)); for (let k = 3; k > 0; k--) e.push(px(i + k, j + 3)); for (let k = 3; k > 0; k--) e.push(px(i, j + k));
+    d += `<path d="M${e.join('L')}z"/>`;
+  }
+  let o = ''; for (let k = 0; k <= 90; k++) { const a = (k / 90) * 2 * Math.PI; o += `${k ? 'L' : 'M'}${pt(at(3.4 * Math.cos(a), 3.4 * Math.sin(a)))}`; }
+  const [sx, sy] = at(0, 0), [ex, ey] = at(3.4 * Math.cos(0.5), 3.4 * Math.sin(0.5));
+  save('science-of-warp-drive', 'dent', svg(720, 480, `<rect width="720" height="480" fill="${PAPER}"/><g fill="#fff" stroke="${GREY}" stroke-width="1.2" stroke-linejoin="round">${d}</g><path d="${o}" fill="none" stroke="${DEEP}" stroke-width="3" stroke-dasharray="9 7"/><circle cx="${sx}" cy="${sy - 26}" r="34" fill="#e0a25c"/><circle cx="${ex}" cy="${ey - 6}" r="12" fill="${DEEP}"/>${text(sx, sy - 74, 'Sun')}${text(ex + 24, ey + 4, 'Planet', { anchor: 'start', fill: DEEP })}`));
+}
+
+// Starlight bending past the Sun (angle exaggerated).
+save('science-of-warp-drive', 'starlight', svg(720, 400, `<rect width="720" height="400" fill="${PAPER}"/><path d="M60 93 450 208" fill="none" stroke="${GREY}" stroke-width="3" stroke-dasharray="8 8"/><path d="M60 290 290 214Q375 186 450 208L640 264" fill="none" stroke="${DEEP}" stroke-width="4"/><circle cx="370" cy="262" r="46" fill="#e0a25c"/><circle cx="60" cy="93" r="9" fill="#fff" stroke="${GREY}" stroke-width="3"/><circle cx="60" cy="290" r="10" fill="${INK}"/><circle cx="650" cy="266" r="16" fill="${DEEP}"/>${text(40, 62, 'Where we see the star', { anchor: 'start', fill: '#5c6570' })}${text(40, 336, 'Where it really is', { anchor: 'start' })}${text(370, 342, 'Sun')}${text(650, 318, 'Earth')}`));
+
+// Expanding space: the same five galaxies before and after every square doubles in width.
+{
+  const row = (y, w) => {
+    const x0 = 360 - 2.5 * w; let s = '';
+    for (let i = 0; i < 5; i++) s += `<rect x="${x0 + i * w}" y="${y}" width="${w}" height="84" fill="#fff" stroke="${GREY}" stroke-width="1.5"/>`;
+    for (let i = 0; i < 5; i++) s += `<g transform="translate(${x0 + (i + 0.5) * w} ${y + 42}) rotate(-24)"><ellipse rx="25" ry="9" fill="${i ? '#8b96a2' : DEEP}"/><circle r="8" fill="${i ? '#5c6570' : INK}"/></g>`;
+    return s;
+  };
+  save('science-of-warp-drive', 'expansion', svg(720, 420, `<rect width="720" height="420" fill="${PAPER}"/>${text(360, 52, 'Earlier')}${row(74, 64)}${text(360, 226, 'Later')}${row(248, 128)}${text(104, 358, 'Us', { fill: DEEP })}${text(360, 396, 'Same squares, same galaxies, more space', { fill: '#5c6570' })}`));
+}
+
+// Three ways to cross the same twelve squares of space.
+{
+  const strip = (y, widths) => { let x = 60, s = ''; for (const w of widths) { s += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="64" fill="#fff" stroke="${GREY}" stroke-width="1.5"/>`; x += w; } return s; };
+  const star = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#e0a25c" stroke="${INK}" stroke-width="2"/>`;
+  const head = (y, a, b) => text(60, y, a, { anchor: 'start', size: 27 }) + text(60, y + 32, b, { anchor: 'start', size: 23, fill: '#5c6570' });
+  // The folded sheet: a side profile, pushed back along a depth direction.
+  const prof = []; for (let x = 520; x >= 230; x -= 58) prof.push([x, 530]); for (let k = 1; k < 24; k++) { const a = (k / 24) * Math.PI; prof.push([230 - 62 * Math.sin(a), 592 - 62 * Math.cos(a)]); } for (let x = 230; x <= 520; x += 58) prof.push([x, 654]);
+  const back = ([x, y]) => `${x + 96} ${y - 46}`, last = prof.length - 1;
+  const sheet = (from, to) => {
+    const run = prof.slice(from, to + 1);
+    const rules = run.map((p, k) => (from + k <= 5 || from + k === 8 || from + k >= last - 5 || (from + k - 5) % 6 === 0 ? `M${p}L${back(p)}` : '')).join('');
+    return `<path d="M${run.join('L')}L${run.map(back).reverse().join('L')}z" fill="#fff"/><path d="M${run.join('L')}M${run.map(back).join('L')}${rules}" fill="none" stroke="${GREY}" stroke-width="1.5"/>`;
+  };
+  const mid = 8; // where the curved end turns out of sight
+  save('science-of-warp-drive', 'three-ways', svg(720, 700, `<rect width="720" height="700" fill="${PAPER}"/>${head(44, 'Ordinary engines', 'Cross every square, slower than light')}${strip(98, Array(12).fill(50))}<path d="M140 130h470" stroke="${DEEP}" stroke-width="3" stroke-dasharray="9 7"/>${ship(98, 130, 0.38, INK, '#5c6570')}${star(636, 130)}${head(222, 'Warp', 'Stretch the squares behind, squeeze the ones ahead')}${strip(276, [...Array(5).fill(74), 90, ...Array(6).fill(140 / 6)])}${ship(472, 308, 0.4, INK, '#5c6570')}${star(636, 308)}${head(400, 'Fold', 'Bend the sheet and step across the gap')}${sheet(mid, last)}${sheet(0, mid)}${star(440, 631)}<path d="M440 522v86" stroke="${DEEP}" stroke-width="4"/><path d="M430 596l10 20 10-20z" fill="${DEEP}"/>${ship(440, 507, 0.38, INK, '#5c6570')}`));
 }
 
 // 2. Two suns cover and orbit figure.

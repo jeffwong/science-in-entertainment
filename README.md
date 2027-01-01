@@ -4,7 +4,7 @@ A blog built with [Astro](https://astro.build). Posts are Markdown files.
 
 ## Write a post
 
-Make a folder in `src/content/posts/`. Its name becomes the address, so `could-a-warp-drive-work` is served at `/posts/could-a-warp-drive-work/`. Put `index.md` and the post's images in it.
+Make a folder in `src/content/posts/`. Its name becomes the address, so `science-of-warp-drive` is served at `/posts/science-of-warp-drive/`. Put `index.md` and the post's images in it.
 
 ```markdown
 ---
