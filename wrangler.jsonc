@@ -2,6 +2,10 @@
   // Hosting settings for Cloudflare Workers
   "name": "science-in-entertainment",
   "compatibility_date": "2026-12-31",
+  "routes": [
+    { "pattern": "scienceinentertainment.com", "custom_domain": true },
+    { "pattern": "www.scienceinentertainment.com", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": true,
   // Lets every branch except main get its own preview link
