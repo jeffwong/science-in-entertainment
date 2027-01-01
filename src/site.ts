@@ -1,7 +1,7 @@
 // Name, address and description of the blog. Change them here only.
 export const site = {
-  name: 'Science in Entertainment', // placeholder name
-  url: 'https://example.com', // placeholder, replace with the real domain
+  name: 'Science in Entertainment',
+  url: 'https://scienceinentertainment.com',
   author: 'Jeff',
   tagline: 'The real science behind the shows we love',
   description:
