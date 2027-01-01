@@ -28,6 +28,8 @@ Text, with a [link](https://example.com).
 - Covers look best at 1200 × 630 pixels. JPG, PNG, WebP and SVG all work.
 - Posts with `draft: true` never appear on the live site. Remove the line to publish.
 
+For the style of the blog, see the [writing guide](WRITING.md).
+
 ## Hosting
 
 Cloudflare Workers builds the site from this repository (`wrangler.jsonc`). Pushing to `main` updates the live site. Any other branch gets a preview link that includes drafts.
