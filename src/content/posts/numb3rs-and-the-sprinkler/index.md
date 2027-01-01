@@ -5,7 +5,7 @@ date: 2026-12-29
 show: Numb3rs
 topics: [Mathematics]
 cover: ./cover.svg
-coverAlt: A street map with drops landing around a glowing center point
+coverAlt: A grid of city blocks shaded by score, brightest in the middle of twelve marked incidents
 draft: true
 ---
 
@@ -22,7 +22,10 @@ It balances two habits:
 1. **People don't travel further than they need to.** The farther a place is from home, the less likely an offender is to go there.
 2. **People avoid their own doorstep.** Very close to home, the chance drops again, because someone might recognize them.
 
-Score every block on the map against every crime scene, add up the scores, and a hot spot appears. It doesn't name anyone. It tells the police which doors to knock on first.
+![Chart of the chance of a crime against distance from home: low on the doorstep, highest a little way out, then falling](./distance.svg)
+*The two habits together. The chance peaks a short distance from home, then fades.*
+
+Score every block on the map against every crime scene, add up the scores, and a hot spot appears. It doesn't name anyone. It tells the police which doors to knock on first. The map at the top of this post was scored this way, using twelve made-up incidents.
 
 ## The part the show got most right
 

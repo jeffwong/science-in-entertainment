@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import { type Post, formatDate, readingTime, slug } from '../posts';
-interface Props { post: Post; big?: boolean; level?: 'h2' | 'h3' }
-const { post, big, level: H = 'h3' } = Astro.props;
+interface Props { post: Post; level?: 'h2' | 'h3' }
+const { post, level: H = 'h3' } = Astro.props;
 const { title, description, show, date, cover, coverAlt, draft } = post.data;
 ---
-<article class:list={['card', { big }]}>
+<article class="card">
   <a class="pic" href={`/posts/${post.id}/`} tabindex="-1" aria-hidden="true">
-    <Image src={cover} alt={coverAlt} loading={big ? 'eager' : 'lazy'} />
+    <Image src={cover} alt={coverAlt} loading="lazy" />
   </a>
   <div>
     <p class="meta"><a class="show" href={`/shows/${slug(show)}/`}>{show}</a>{draft && <span class="draft">Draft</span>}</p>

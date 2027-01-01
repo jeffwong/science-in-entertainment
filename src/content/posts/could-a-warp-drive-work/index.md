@@ -5,7 +5,7 @@ date: 2026-12-31
 show: Star Trek
 topics: [Physics, Space travel]
 cover: ./cover.svg
-coverAlt: A small rocket inside a glowing bubble, with a grid of space bending around it
+coverAlt: A wireframe surface around a small ship, rising into a ridge behind it and dropping into a trough ahead
 draft: true
 ---
 
@@ -34,6 +34,8 @@ In 1994, the physicist Miguel Alcubierre asked what shape space would need to ta
 
 ![Diagram of a ship in a bubble, with grid lines spread apart behind it and squeezed together ahead of it](./bubble.svg)
 *The ship sits still inside its bubble. The space around it does the moving.*
+
+The picture at the top of this post is drawn from Alcubierre's equations. The ridge behind the ship is where space expands, and the trough in front is where it contracts.
 
 Inside the bubble, the crew would feel no acceleration, and their clocks would keep time with the ones back home. The ship never outruns light in its own patch of space, so relativity has no complaint.
 

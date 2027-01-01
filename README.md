@@ -37,6 +37,7 @@ Text, with a [link](https://example.com).
 | `npm run build` | Builds the live site into `dist/`, without drafts |
 | `SHOW_DRAFTS=true npm run build` | Builds the site with drafts, for a preview host |
 | `npm run preview:page` | Packs the whole site, with drafts, into `.preview/index.html` |
+| `node scripts/art.mjs` | Redraws the sample posts' covers and figures |
 | `npm run check` | Checks the code for type errors |
 
 The blog's name, address and description are in `src/site.ts`.

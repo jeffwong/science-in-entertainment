@@ -35,7 +35,7 @@ const title = pick(home, /<title>[^<]*/).slice(7);
 
 writeFileSync('.preview/index.html', `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>${title} preview</title>
-<meta name="claude:search" content="A working preview of a blog about the science in TV shows and films. Visitors read posts and browse them by show or topic. It has a retro look, with a coral desert sky and an illustrated television.">
+<meta name="claude:search" content="A working preview of a blog about the science in TV shows and films. Visitors read posts and browse them by show or topic. It looks like a science magazine, in black, white and blue with serif headlines.">
 <meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}
 [hidden]{display:none!important}</style></head><body>
 ${fix(pick(home, /<header class="top"[\s\S]*?<\/header>/)).replace(' aria-current="page"', '')}

@@ -16,8 +16,8 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/figtree": "^6.0.1",
-    "@fontsource/righteous": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.3",
     "astro": "^7.5.8",
     "sharp": "^0.35.6"
   },
