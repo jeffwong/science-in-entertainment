@@ -5,7 +5,7 @@ const DARK = '#0e1217', PALE = '#dfe6ee', BLUE = '#6fa8dc';
 const PAPER = '#f3f4f5', INK = '#14171b', DEEP = '#1f5fa8', GREY = '#9aa3ad';
 const svg = (w, h, s) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${s}</svg>\n`;
 const text = (x, y, t, { anchor = 'middle', size = 24, fill = INK } = {}) =>
-  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Instrument Sans,Helvetica,Arial,sans-serif" font-weight="500" font-size="${size}" fill="${fill}">${t}</text>`;
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Inter,Helvetica,Arial,sans-serif" font-weight="500" font-size="${size}" fill="${fill}">${t}</text>`;
 const save = (post, name, s) => writeFileSync(`src/content/posts/${post}/${name}.svg`, s);
 const ship = (x, y, s, fill, shade) =>
   `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70-5-92-30h26L-8-12zM-70 5l-22 25h26L-8 12z" fill="${shade}"/><path d="M-78-9C-30-15 40-14 104 0 40 14-30 15-78 9z" fill="${fill}"/><path d="M-78 2 104 0C40 14-30 15-78 9z" fill="${shade}"/></g>`;

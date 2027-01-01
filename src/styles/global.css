@@ -7,7 +7,7 @@
   --link: light-dark(#1f5fa8, #8dbbe8);
   --night: #0e1217;
   --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
-  --sans: 'Instrument Sans Variable', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Inter Variable', system-ui, 'Helvetica Neue', Arial, sans-serif;
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
@@ -65,13 +65,13 @@ h2 { font-size: clamp(25px, 2.8vw, 30px); }
 .head { padding-block: clamp(30px, 4.6vw, 56px) clamp(8px, 1.5vw, 18px); }
 .head p { margin: 12px 0 0; }
 .post .wrap { max-width: 800px; }
-.post p:not(.meta) { font: 400 21px/1.45 var(--serif); color: var(--soft); }
+.post p:not(.meta) { font-size: 19px; line-height: 1.5; }
 .post .meta:first-child { margin: 0 0 8px; }
 .cover { width: min(1080px, 100%); margin: clamp(16px, 2.4vw, 28px) auto 0; }
 .cover img { width: 100%; }
 
 .prose, .tags { width: min(660px, 100% - 40px); margin-inline: auto; }
-.prose { font: 400 20px/1.62 var(--serif); padding-block: clamp(26px, 4vw, 46px); overflow-wrap: break-word; }
+.prose { font-size: 18px; line-height: 1.7; padding-block: clamp(26px, 4vw, 46px); overflow-wrap: break-word; }
 .prose > :first-child { margin-top: 0; }
 .prose :is(h2, h3) { margin: 1.6em 0 .45em; }
 .prose strong { font-weight: 650; }
@@ -99,5 +99,5 @@ h2 { font-size: clamp(25px, 2.8vw, 30px); }
   .lead .pic { order: -1; margin-inline: -20px; }
   .top { padding-block: 10px 4px; }
   .top nav { gap: 22px; }
-  .prose { font-size: 19px; }
+  .prose { font-size: 17px; }
 }
