@@ -1,12 +1,11 @@
 ---
 title: "How warp drive works, from dilithium to Einstein"
 description: A tour of the Enterprise's engine room, and of the real science that Star Trek's writers turned into the best engine on television.
-date: 2026-12-31
+date: 2027-01-01
 show: Star Trek
 topics: [Physics, Space travel]
 cover: ./cover.svg
 coverAlt: A wireframe surface around a small ship, rising into a ridge behind it and dropping into a trough ahead
-draft: true
 ---
 
 On April 5, 2063, Zefram Cochrane straps into the Phoenix, a homemade ship built on top of an old nuclear missile. Cochrane cranks up "Magic Carpet Ride," gives the order to "engage," and becomes the first human to travel faster than light. The flash catches the eye of a passing Vulcan ship, and history changes that same evening.

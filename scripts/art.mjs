@@ -1,4 +1,4 @@
-// Draws the sample posts' covers and figures. Run with: node scripts/art.mjs
+// Draws the posts' covers and figures. Run with: node scripts/art.mjs
 import { writeFileSync } from 'node:fs';
 
 const DARK = '#0e1217', PALE = '#dfe6ee', BLUE = '#6fa8dc';
@@ -10,7 +10,7 @@ const save = (post, name, s) => writeFileSync(`src/content/posts/${post}/${name}
 const ship = (x, y, s, fill, shade) =>
   `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70-5-92-30h26L-8-12zM-70 5l-22 25h26L-8 12z" fill="${shade}"/><path d="M-78-9C-30-15 40-14 104 0 40 14-30 15-78 9z" fill="${fill}"/><path d="M-78 2 104 0C40 14-30 15-78 9z" fill="${shade}"/></g>`;
 
-// 1. Warp drive cover: how fast space expands (up) or contracts (down) around Alcubierre's bubble.
+// Warp drive cover: how fast space expands (up) or contracts (down) around Alcubierre's bubble.
 {
   const R = 2, S = 1.9, NX = 62, NY = 34, X = 6.4, Y = 4.6;
   const f = (r) => (Math.tanh(S * (r + R)) - Math.tanh(S * (r - R))) / (2 * Math.tanh(S * R));
@@ -111,25 +111,3 @@ save('science-of-warp-drive', 'starlight', svg(720, 400, `<rect width="720" heig
   save('science-of-warp-drive', 'fold', svg(720, 330, `<rect width="720" height="330" fill="${PAPER}"/><g transform="translate(-10 -400)">${sheet(mid, last)}${sheet(0, mid)}${star(440, 631)}<path d="M440 522v86" stroke="${DEEP}" stroke-width="4"/><path d="M430 596l10 20 10-20z" fill="${DEEP}"/>${ship(440, 507, 0.38, INK, '#5c6570')}${text(462, 576, 'Shortcut', { anchor: 'start', fill: DEEP })}</g>${text(300, 300, 'The long way around', { fill: '#5c6570' })}`));
 }
 
-// 2. Two suns cover and orbit figure.
-save('a-planet-with-two-suns', 'cover', svg(1200, 630, `<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#141a24"/><stop offset=".42" stop-color="#4b4a57"/><stop offset=".66" stop-color="#b98d78"/><stop offset=".74" stop-color="#e3bd98"/></linearGradient><radialGradient id="a"><stop stop-color="#fff3dc" stop-opacity=".75"/><stop offset="1" stop-color="#fff3dc" stop-opacity="0"/></radialGradient><radialGradient id="b"><stop stop-color="#d9644a" stop-opacity=".6"/><stop offset="1" stop-color="#d9644a" stop-opacity="0"/></radialGradient><linearGradient id="g" x2="0" y2="1"><stop stop-color="#3a3338"/><stop offset="1" stop-color="#171619"/></linearGradient></defs><rect width="1200" height="630" fill="url(#s)"/><circle cx="740" cy="345" r="210" fill="url(#a)"/><circle cx="740" cy="345" r="56" fill="#fff6e6"/><circle cx="905" cy="292" r="74" fill="url(#b)"/><circle cx="905" cy="292" r="19" fill="#d9644a"/><path d="M0 424c90-12 150-30 240-26s130 24 230 20 190-34 300-26 190 30 430 6v240H0z" fill="#8d6f68"/><path d="M0 452c180-22 330 0 520 2s420-26 680-10v190H0z" fill="#5d4c50"/><path d="M0 484c300-16 800-10 1200 4v150H0z" fill="url(#g)"/><path d="M316 556-20 640h-120l412-88z" fill="#08090c" opacity=".8"/><path d="M314 556-60 604v-26l330-26z" fill="#08090c" opacity=".4"/><path d="M268 556c2-46 6-74 12-112 5-34 8-78 20-82 13-3 15 40 21 74 7 40 13 76 13 118-20 8-46 9-66 2z" fill="#0c0d11"/><path d="M302 362c12 0 13 42 19 74 7 40 13 76 13 118l-9 2c0-46-6-84-12-122-4-26-6-58-11-72z" fill="#d9a888"/>`));
-save('a-planet-with-two-suns', 'orbits', svg(720, 460, `<rect width="720" height="460" fill="${PAPER}"/><circle cx="360" cy="222" r="180" fill="none" stroke="${DEEP}" stroke-width="2.5"/><circle cx="360" cy="222" r="57" fill="none" stroke="${GREY}" stroke-width="1.5" stroke-dasharray="5 5"/><circle cx="347" cy="222" r="18" fill="#e0a25c"/><circle cx="404" cy="222" r="9" fill="#c2452d"/><circle cx="487" cy="95" r="12" fill="${DEEP}"/>${text(360, 148, 'Stars: 41 days')}${text(510, 88, 'Planet: 229 days', { anchor: 'start' })}${text(360, 442, 'Distances between orbits to scale', { size: 21, fill: '#5c6570' })}`));
-
-// 3. Numb3rs cover: Rossmo's formula, scored for every block from twelve made-up incidents.
-{
-  const C = 20, NX = 60, NY = 32, B = 5, F = 1.2, G = 1.2, home = [33, 15];
-  const spots = [[29, 9], [41, 12], [25, 17], [38, 22], [31, 25], [43, 18], [35, 6], [22, 12], [46, 9], [27, 23], [40, 27], [36, 10]];
-  const score = (x, y) => spots.reduce((sum, [a, b]) => { const d = Math.abs(x - a) + Math.abs(y - b); return sum + (d > B ? 1 / d ** F : B ** (G - F) / (2 * B - d) ** G); }, 0);
-  const all = []; for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) all.push([x, y, score(x, y)]);
-  const top = all.reduce((a, b) => (b[2] > a[2] ? b : a)), low = Math.min(...all.map((a) => a[2]));
-  console.log('Highest-scoring block', top.slice(0, 2), 'base used to place the incidents', home);
-  const steps = ['#151b23', '#18222e', '#1b2b3d', '#1f3850', '#254a6b', '#2d608b', '#3f7db0', '#6fa8dc', '#b5d3ee', '#f4f8fc'];
-  const by = steps.map(() => '');
-  for (const [x, y, s] of all) by[Math.min(9, Math.floor((((s - low) / (top[2] - low)) ** 1.6) * 10))] += `M${x * C + 1.5} ${y * C - 3.5}h17v17h-17z`;
-  save('numb3rs-and-the-sprinkler', 'cover', svg(1200, 630, `<rect width="1200" height="630" fill="${DARK}"/>${by.map((d, i) => d && `<path d="${d}" fill="${steps[i]}"/>`).join('')}${spots.map(([x, y]) => `<circle cx="${x * C + 10}" cy="${y * C + 5}" r="9" fill="${DARK}" stroke="#fff" stroke-width="3"/>`).join('')}`));
-}
-{
-  const X = (d) => 70 + d * 60, P = (d) => (d < 2 ? 0.12 + 0.88 * Math.sin((d / 2) * Math.PI / 2) ** 2 : (2 / d) ** 1.3), Yy = (p) => 340 - p * 230;
-  let d = ''; for (let k = 0; k <= 100; k++) { const q = k / 10; d += `${k ? 'L' : 'M'}${X(q).toFixed(1)} ${Yy(P(q)).toFixed(1)}`; }
-  save('numb3rs-and-the-sprinkler', 'distance', svg(720, 440, `<rect width="720" height="440" fill="${PAPER}"/><path d="M70 80h120v260H70z" fill="#dfe4ea"/><path d="M70 80v260h600" fill="none" stroke="${INK}" stroke-width="2"/><path d="${d}" fill="none" stroke="${DEEP}" stroke-width="5" stroke-linejoin="round"/>${text(70, 48, 'Chance of a crime', { anchor: 'start' })}${text(70, 378, 'Home')}${text(670, 378, 'Farther away', { anchor: 'end' })}${text(130, 418, 'Too close', { fill: '#5c6570' })}${text(214, 106, 'Most likely', { anchor: 'start', fill: DEEP })}${text(560, 236, 'Too much travel', { fill: '#5c6570' })}`));
-}

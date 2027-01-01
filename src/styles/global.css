@@ -57,6 +57,7 @@ h2 { font-size: clamp(25px, 2.8vw, 30px); }
 .card :is(h2, h3) a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 
 .shows { padding-bottom: clamp(44px, 6vw, 76px); }
+.lead + .shows { padding-top: clamp(36px, 5vw, 60px); }
 .index { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .index li { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); color: var(--soft); font-size: 14px; }
 .index a { flex: 1; font: 500 21px/1.3 var(--serif); color: var(--ink); text-decoration: none; padding-block: 12px; }
