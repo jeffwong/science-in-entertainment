@@ -27,7 +27,6 @@ Star Trek's writers had a wonderful answer: two very different weapons, and a he
 A phaser shot starts with plasma, a gas so hot that its atoms come apart into electrically charged pieces. The plasma's energy goes into a special crystal, and out come nadions, tiny particles that belong to Star Trek alone. They can [loosen the force that holds the centers of atoms together](https://memory-alpha.fandom.com/wiki/Nadion). Turned all the way up, a phaser makes things come apart.
 
 ![Plasma enters a crystal, which feeds a strip of small emitters, and a single beam comes out](./phaser.svg)
-*Plasma goes in, and one very focused beam comes out.*
 
 On Picard's Enterprise, the beam leaps from long strips that curve around the hull, so the ship doesn't have to turn to face its target.
 
@@ -40,11 +39,11 @@ A photon torpedo is a little spacecraft, about as long as a person is tall. Insi
 ![A cutaway torpedo showing guidance, matter, antimatter held by magnets, and an engine](./torpedo.svg)
 *The fuel of a warp engine, packed into a case two meters long.*
 
-A torpedo can also steer. In *Star Trek VI*, when a cloaked Klingon ship is pounding the Enterprise, Spock and Dr. McCoy rebuild a torpedo to [follow the ship's exhaust](https://en.wikipedia.org/wiki/Star_Trek_VI:_The_Undiscovered_Country). It's the best surgery McCoy does in the whole movie.
+A torpedo can also steer. In *Star Trek VI*, when a cloaked Klingon ship is pounding the Enterprise, Spock and Dr. McCoy rebuild a torpedo to [follow the ship's exhaust](https://en.wikipedia.org/wiki/Star_Trek_VI:_The_Undiscovered_Country). It's the best surgery McCoy does all movie.
 
 ### "Evasive maneuvers!"
 
-Under fire, the captain calls out [a pattern](https://memory-alpha.fandom.com/wiki/Evasive_maneuvers), like "delta sequence," and the ship starts to weave. The captain picks the pattern, and the officer at the helm decides exactly how to fly it.
+Under fire, the captain calls out [a pattern](https://memory-alpha.fandom.com/wiki/Evasive_maneuvers), like "delta sequence," and the ship starts to weave. The officer at the helm decides exactly how to fly it.
 
 ## Part two: a navy among the stars
 
@@ -96,7 +95,7 @@ It works because [light takes time to travel](https://science.nasa.gov/mission/w
 Now put an enemy ship one light-second from yours. You're hanging still in space, and you hit the thrusters.
 
 1. The light showing your ship in its old spot takes one second to reach the enemy.
-2. The enemy sees you there and fires at once, with perfect aim.
+2. The enemy sees you there and fires at once.
 3. The beam takes another second to arrive at that spot.
 
 That's two seconds, and you've been moving the whole time.
