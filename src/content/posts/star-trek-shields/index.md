@@ -6,7 +6,6 @@ show: Star Trek
 topics: [Physics, Space travel]
 cover: ./cover.jpg
 coverAlt: A starship sits inside a glowing blue shield, which ripples where an enemy's green beam strikes it and a torpedo bursts against it
-draft: true
 ---
 
 Something is wrong with the Reliant. She's a Starfleet ship, flying straight at the Enterprise, and she won't answer properly. Lieutenant Saavik starts to recite the rule about ships that approach in silence. Spock cuts in: the admiral knows the regulations.
@@ -108,7 +107,7 @@ Then there's the other word that officers love: **harmonics**. On the show, peop
 
 Play the same note on a piano and on a guitar. It's the same pitch, so the main frequency is the same. Yet you'd never mix them up. That's because each instrument also makes a set of fainter, higher notes at two times, three times, four times the main frequency, and so on. Those are harmonics. Every instrument has its own blend, and the blend is what makes it sound like itself.
 
-A shield works the same way. The frequency says how often it pulses. The harmonics are the faster pulses layered on top, and together they set the exact *shape* of each pulse: how sharply the gate shuts, how wide the gap is, and whether there's a flutter in the middle.
+The show never explains exactly what harmonics do to a shield, so here's our picture again, carried one step further. The frequency says how often the shield pulses. The harmonics are the faster pulses layered on top, and together they set the exact *shape* of each pulse: how sharply the gate shuts, how wide the gap is, and whether there's a flutter in the middle.
 
 ![Three faint waves of one, three and five beats, and below them the sum, which is close to a square pulse that switches between open and closed](./harmonics.svg)
 *Add a few harmonics to a smooth wave, and it starts to act like a gate.*
