@@ -155,20 +155,22 @@ save('science-of-warp-drive', 'starlight', svg(720, 400, `<rect width="720" heig
   // Navy and photon torpedoes at the same scale: 104 pixels to a meter (5.8 m and 2.1 m long).
   save(POST, 'torpedoes', paper(720, 380, `${text(58, 62, 'Navy Mark 48: 5.8 meters', { anchor: 'start' })}<path d="M58 88 30 80V152L58 144z" fill="${SOFT}"/><path d="M110 88H620Q661 92 661 116 661 140 620 144H110L58 128V104z" fill="${GREY}" stroke="${INK}" stroke-width="3"/><path d="M600 89V143M460 88V144M200 88V144" stroke="${INK}" stroke-width="1.5"/>${text(58, 226, 'Photon torpedo: 2.1 meters', { anchor: 'start' })}<path d="M70 252H226Q264 258 276 276 264 294 226 299H70Q58 276 70 252z" fill="${DEEP}" stroke="${INK}" stroke-width="3"/><path d="M90 276H240" stroke="${PALEBLUE}" stroke-width="5"/><path d="M58 340H162M58 332V348M162 332V348" stroke="${INK}" stroke-width="2"/>${text(176, 348, '1 meter', { anchor: 'start', size: 21, fill: SOFT })}`));
 
-  // Phased array: together, then staggered.
+  // Phased array as ripples: dropped together, then one after another.
   {
     const panel = (ox, tilt, label, note) => {
-      const n = 7, gap = 30, x0 = ox - ((n - 1) * gap) / 2, y0 = 300; let s = '';
-      const dir = [Math.sin(tilt), -Math.cos(tilt)], along = [Math.cos(tilt), Math.sin(tilt)];
-      for (let w = 1; w <= 5; w++) {
-        const cx = ox + dir[0] * (w * 32 + 24), cy = y0 + dir[1] * (w * 32 + 24), h = 92;
-        s += `<path d="M${(cx - along[0] * h).toFixed(1)} ${(cy - along[1] * h).toFixed(1)}L${(cx + along[0] * h).toFixed(1)} ${(cy + along[1] * h).toFixed(1)}" stroke="${GREY}" stroke-width="3"/>`;
+      const n = 6, gap = 30, x0 = ox - ((n - 1) * gap) / 2, y0 = 290; let s = '';
+      const radius = (i) => 84 + ((n - 1) / 2 - i) * gap * Math.sin(tilt);
+      for (let i = 0; i < n; i++) for (const back of [0, 26]) {
+        const R = radius(i) - back, x = x0 + i * gap;
+        if (R > 8) s += `<path d="M${x - R} ${y0}A${R} ${R} 0 0 1 ${x + R} ${y0}" fill="none" stroke="${GREY}" stroke-width="1.6"${back ? ' opacity=".5"' : ''}/>`;
       }
-      s += arrow(ox + dir[0] * 20, y0 + dir[1] * 20, ox + dir[0] * 225, y0 + dir[1] * 225, { width: 6 });
-      for (let i = 0; i < n; i++) s += `<circle cx="${x0 + i * gap}" cy="${y0 + 14}" r="10" fill="${DEEP}"/>`;
-      return s + text(ox, 366, label) + text(ox, 398, note, { size: 21, fill: SOFT });
+      const touch = (i) => [x0 + i * gap + radius(i) * Math.sin(tilt), y0 - radius(i) * Math.cos(tilt)];
+      const [ax, ay] = touch(0), [bx, by] = touch(n - 1), mx = (ax + bx) / 2, my = (ay + by) / 2;
+      s += `<path d="M${ax} ${ay}L${bx} ${by}" stroke="${DEEP}" stroke-width="6" stroke-linecap="round"/>${arrow(mx, my, mx + 96 * Math.sin(tilt), my - 96 * Math.cos(tilt))}`;
+      for (let i = 0; i < n; i++) s += `<circle cx="${x0 + i * gap}" cy="${y0}" r="9" fill="${INK}"/>`;
+      return s + text(ox, 352, label) + text(ox, 384, note, { size: 21, fill: SOFT });
     };
-    save(POST, 'array', paper(720, 430, `${panel(180, 0, 'All together', 'beam goes straight')}${panel(520, 0.5, 'One after another', 'beam goes sideways')}<path d="M360 60V390" stroke="${GREY}" stroke-width="1.5"/>`));
+    save(POST, 'array', paper(720, 420, `${panel(170, 0, 'All together', 'wave goes straight')}${panel(565, 0.5, 'One after another', 'wave goes at an angle')}<path d="M350 50V380" stroke="${GREY}" stroke-width="1.5"/>`));
   }
 
   // Light lag: why two seconds.
