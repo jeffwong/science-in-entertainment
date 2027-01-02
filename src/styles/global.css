@@ -76,7 +76,9 @@ h2 { font-size: clamp(25px, 2.8vw, 30px); }
 .prose, .tags { width: min(660px, 100% - 40px); margin-inline: auto; }
 .prose { font-size: 18px; line-height: 1.7; padding-block: clamp(26px, 4vw, 46px); overflow-wrap: break-word; }
 .prose > :first-child { margin-top: 0; }
-.prose :is(h2, h3) { margin: 1.6em 0 .45em; }
+.prose h2 { font-size: clamp(29px, 3.8vw, 38px); margin: 1.7em 0 .5em; }
+.prose h3 { font-size: clamp(24px, 2.8vw, 28px); font-weight: 600; line-height: 1.18; margin: 1.65em 0 .5em; }
+.prose h2 + h3 { margin-top: .9em; }
 .prose strong { font-weight: 650; }
 .prose li + li { margin-top: .5em; }
 .prose p:has(> img) { margin: 34px 0; }
