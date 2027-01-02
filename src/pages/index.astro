@@ -15,7 +15,7 @@ const shows = groups(posts, 'shows');
           <p class="meta"><a class="show" href={`/shows/${slug(lead.data.show)}/`}>{lead.data.show}</a>{lead.data.draft && <span class="draft">Draft</span>}</p>
           <h2><a href={`/posts/${lead.id}/`}>{lead.data.title}</a></h2>
           <p>{lead.data.description}</p>
-          <p class="meta"><time datetime={lead.data.date.toISOString().slice(0, 10)}>{formatDate(lead.data.date)}</time> · {readingTime(lead.body)}</p>
+          <p class="meta"><time datetime={lead.data.date.toISOString().slice(0, 10)}>{formatDate(lead.data.date)}</time> · {readingTime(lead)}</p>
         </div>
         <a class="pic" href={`/posts/${lead.id}/`} tabindex="-1" aria-hidden="true"><Image src={lead.data.cover} alt={lead.data.coverAlt} loading="eager" /></a>
       </div>

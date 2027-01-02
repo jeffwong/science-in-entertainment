@@ -23,7 +23,7 @@ const og = await getImage({ src: cover, format: 'png', width: 1200, height: 630,
         <p class="meta"><a class="show" href={`/shows/${slug(show)}/`}>{show}</a>{draft && <span class="draft">Draft</span>}</p>
         <h1>{title}</h1>
         <p>{description}</p>
-        <p class="meta"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>{updated && <> · Updated {formatDate(updated)}</>} · {readingTime(post.body)}</p>
+        <p class="meta"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>{updated && <> · Updated {formatDate(updated)}</>} · {readingTime(post)}</p>
       </div>
     </header>
     <div class="cover"><Image src={cover} alt={coverAlt} loading="eager" /></div>

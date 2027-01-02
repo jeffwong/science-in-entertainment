@@ -30,4 +30,13 @@ export function groups(posts: Post[], kind: Group['kind']): Group[] {
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
-export const readingTime = (body = '') => `${Math.max(1, Math.round(body.split(/\s+/).length / 220))} min read`;
+// Counts only the words a reader sees: no image descriptions, link addresses, tags or diagram code.
+// 238 words a minute is a typical adult's silent reading speed.
+export function readingTime(post: Post) {
+  const words = (post.rendered?.html ?? post.body ?? '')
+    .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .split(/\s+/)
+    .filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+  return `${Math.max(1, Math.round(words / 238))} min read`;
+}
