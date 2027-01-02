@@ -1,6 +1,6 @@
 ---
 title: "How Star Trek's weapons work, and how to dodge them"
-description: A tour of phasers, photon torpedoes and evasive maneuvers, and of the real science behind a good space battle. Includes how fast you'd have to fly.
+description: A tour of phasers, photon torpedoes and evasive maneuvers, the Navy history behind them, and the real science of dodging a beam of light.
 date: 2027-01-01
 show: Star Trek
 topics: [Physics, Lasers]
@@ -14,7 +14,7 @@ Captain Jean-Luc Picard has one idea left. Picard gives the order for warp nine,
 
 Starfleet Academy teaches that move as the [Picard Maneuver](https://memory-alpha.fandom.com/wiki/Picard_Maneuver). It has everything we want to talk about today: a beam, a bomb, and a very good dodge.
 
-So let's visit the weapons locker and see how it all works. Then we'll meet the real science, and work out how fast a ship has to fly to get out of the way.
+So let's visit the weapons locker and see how it all works. We'll find out where the ideas came from, including how much Starfleet borrowed from the Navy. Then we'll meet the real science, and work out how fast a ship has to fly to get out of the way.
 
 ## The puzzle the writers had to solve
 
@@ -64,19 +64,59 @@ Distance matters too. The technical manual is [quoted as giving](https://trekbbs
 
 Hold on to both of those numbers. There's some lovely physics hiding in them.
 
+## Where it all came from: a navy among the stars
+
+Captains, ensigns, a ship called the USS Enterprise. Was Star Trek modeled on the Navy? For the ship and its battles, very much so. Gene Roddenberry pitched the show partly as "Horatio Hornblower in Space," after the fictional sea captain, and chose the name Enterprise out of fascination with the World War II aircraft carrier. The U.S. Navy's own historians [tell the story](https://usnhistory.navylive.dodlive.mil/Recent/Article-View/Article/3348268/a-tall-ship-and-a-star-to-steer-her-by-star-trek-and-naval-history) with obvious pride.
+
+### A submarine movie in space
+
+The clearest example is the 1966 episode "Balance of Terror." Kirk hunts a Romulan ship that can turn invisible, and each captain tries to guess the other's next move. It's close to being a space version of *The Enemy Below*, a 1957 movie about an American destroyer and a German submarine. The episode's director later said, "[Obviously, it's the same story](https://en.wikipedia.org/wiki/Balance_of_Terror)."
+
+You can hear the Navy in the way the weapons are fired. Kirk gives the order on the bridge, and a crew down in phaser control [repeats it back and fires](http://www.chakoteya.net/StarTrek/9.htm). The phasers are even "set for proximity blast," to burst near a target nobody can see. Destroyers used depth charges against submarines in much the same way.
+
+The Romulans have a fearsome plasma torpedo in that episode. A few weeks later, in "Arena," the Enterprise [showed off torpedoes of its own](https://en.wikipedia.org/wiki/Weapons_in_Star_Trek).
+
+### Is a photon torpedo like a Navy torpedo?
+
+It has the same name and the same job. Both are launched from a tube, steer themselves, and carry a warhead to a target that may be trying to get away. A modern Navy torpedo, the Mark 48, can even [circle back for another try](https://en.wikipedia.org/wiki/Mark_48_torpedo) if it misses.
+
+![Two torpedoes drawn to the same scale. The Navy's Mark 48 is almost three times as long as the photon torpedo](./torpedoes.svg)
+*Drawn to the same scale. The smaller one packs far more energy.*
+
+Inside, they're very different machines:
+
+| | Navy Mark 48 | Photon torpedo |
+| --- | --- | --- |
+| Travels through | Water | Space, even at warp |
+| Finds you by | Sound | Its own sensors |
+| Carries | [650 pounds of explosive](https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2167907/mk-48-heavyweight-torpedo/) | 3 kilograms of matter and antimatter |
+| Does harm with | A shock wave and a giant bubble | Radiation |
+
+A Navy torpedo puts the water itself to work. Its explosion sends a shock wave through the sea and blows [a huge bubble of gas](https://man.fas.org/dod-101/navy/docs/es310/uw_wpns/uw_wpns.htm) that can strain a ship's hull as it swells and collapses. Space has no water to push. So a photon torpedo needs a different trick, and we'll get to it soon.
+
+### What inspired the phaser?
+
+The phaser has a different family tree. Its parent was the laser, and its grandparents were ray guns.
+
+Science fiction had been firing beams since at least 1898, when the Martians in H. G. Wells's *The War of the Worlds* turned up with [a Heat-Ray](https://gizmodo.com/the-secret-origin-of-the-ray-gun-in-science-fiction-371411). Then, in 1960, real lasers arrived, and Star Trek's first pilot episode armed its crew with laser pistols.
+
+That gave Roddenberry a worry. Viewers would soon know all about real lasers. "We didn't want people saying to us three years from now, '[Oh, come on now, lasers can't do that](https://www.slashfilm.com/1828986/gene-roddenberry-star-trek-laser-weapons-phasers-name-explained),'" he explained. So the show blended "phase" with "laser" and [got "phaser"](https://www.worldwidewords.org/startrek.htm), a weapon that could do anything a story needed.
+
+The Martians are still in there, too. Sound designer Ben Burtt says the phaser's steady hum [came from the Martian war machines](https://www.slashfilm.com/2059225/star-trek-phaser-sound-effect-stolen-sci-fi-movie-war-of-the-worlds) in the 1953 movie of *The War of the Worlds*.
+
+And here's a lovely accident. "Torpedo" was first the name of a fish, the electric ray, from a Latin word for being numb. The weapon was named after it because the ray can [stun other creatures with a shock](https://www.merriam-webster.com/word-of-the-day/torpedo-2017-05-26). So the original torpedo came with a stun setting.
+
 ## Part two: the real science
 
 Let's take the same path again, from the beam to the bomb to the dodge.
 
 ### The first laser had a crystal in it, too
 
-Star Trek's first pilot episode gave its crew laser pistols. Lasers were the newest thing around. Theodore Maiman had built the first one [in 1960](https://en.wikipedia.org/wiki/Laser), only six years before the show reached television. At its heart was a ruby crystal.
+The phaser's parent deserves a closer look. Theodore Maiman built the first laser [in 1960](https://en.wikipedia.org/wiki/Laser), only six years before Star Trek reached television. At its heart was a ruby crystal.
 
 Ordinary light is like a crowd leaving a stadium, with everyone walking at their own pace. Laser light is a marching band. Every wave is the same length and moves in step, so the light stays together in a narrow, powerful beam. (Here's [a friendly explainer](https://www.snexplores.org/article/explainer-what-laser).)
 
-Gene Roddenberry soon swapped the lasers for phasers. Viewers would be learning [what real lasers could and couldn't do](https://en.wikipedia.org/wiki/Weapons_in_Star_Trek), and the show needed room to play. If you've read [our tour of the warp engine](/posts/science-of-warp-drive/), you'll recognize the trick. It's how lithium became dilithium.
-
-Real lasers have been catching up ever since. The British laser DragonFire can [hit a coin from a kilometer away](https://www.techradar.com/tech/game-of-drones-dragonfire-laser-is-so-accurate-it-can-hit-a-coin-from-a-kilometer-away-and-even-400mph-drones-didnt-stand-a-chance) and has shot down drones flying at 400 miles an hour. The plan is to have it on a Royal Navy ship by 2027.
+If you've read [our tour of the warp engine](/posts/science-of-warp-drive/), you may have recognized Roddenberry's trick. Turning "laser" into "phaser" is just how lithium became dilithium. But real lasers have been catching up ever since. The British laser DragonFire can [hit a coin from a kilometer away](https://www.techradar.com/tech/game-of-drones-dragonfire-laser-is-so-accurate-it-can-hit-a-coin-from-a-kilometer-away-and-even-400mph-drones-didnt-stand-a-chance) and has shot down drones flying at 400 miles an hour. The plan is to have it on a Royal Navy ship by 2027.
 
 ### A strip that aims without moving
 
@@ -141,7 +181,9 @@ There's a catch, and NASA knows it well. In 2023, the Psyche spacecraft sent a l
 
 An enemy gunner can do the same to you. If you fly in a straight line, even at full impulse, they'll simply aim ahead. The speeds in the table only save you if they're a surprise. What counts is how far you get from the spot where the gunner *expects* you.
 
-Moths worked this out long ago. When a moth hears a bat's sonar, it goes into zigzags, loops and power dives. When researchers tested 172 moths with bat-like sounds, they found that [different species escape in different ways](https://www.mpg.de/13647825/each-moth-escapes-its-own-way), and sometimes individuals do too. The bats can't learn what comes next. That's why the helm officer's freedom matters. A pattern the enemy can predict is just a longer straight line.
+The Navy knows this one, too. Most torpedoes in the two World Wars ran in a straight line, so a submarine had to aim ahead of its target. Convoys answered by [zigzagging across the ocean](https://www.slashgear.com/1938608/why-navy-ships-zig-zag-in-world-war-2), turning together at times the enemy couldn't guess. That's "evasive maneuvers," in salt water.
+
+Moths worked it out even earlier. When a moth hears a bat's sonar, it goes into zigzags, loops and power dives. When researchers tested 172 moths with bat-like sounds, they found that [different species escape in different ways](https://www.mpg.de/13647825/each-moth-escapes-its-own-way), and sometimes individuals do too. The bats can't learn what comes next. That's why the helm officer's freedom matters. A pattern the enemy can predict is just a longer straight line.
 
 Spare a thought for the crew, though. To go from steady cruising to one ship length off course in two seconds, the Enterprise has to accelerate at more than 30 g. Trained fighter pilots can take [about 9](https://migflug.com/afterburner/what-pulling-9g-does-to-your-body-fighter-jet-g-forces-physiology/). Star Trek thought of that as well. [Inertial dampers](https://memory-alpha.fandom.com/wiki/Inertial_damper) protect everyone aboard, apart from the occasional tumble across the bridge.
 

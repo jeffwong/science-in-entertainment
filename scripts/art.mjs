@@ -1,7 +1,7 @@
 // Draws the posts' covers and figures. Run with: node scripts/art.mjs
 import { writeFileSync } from 'node:fs';
 
-const DARK = '#0e1217', PALE = '#dfe6ee', BLUE = '#6fa8dc';
+const DARK = '#0e1217', PALE = '#dfe6ee';
 const PAPER = '#f3f4f5', INK = '#14171b', DEEP = '#1f5fa8', GREY = '#9aa3ad';
 const svg = (w, h, s) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${s}</svg>\n`;
 const text = (x, y, t, { anchor = 'middle', size = 24, fill = INK } = {}) =>
@@ -151,6 +151,9 @@ save('science-of-warp-drive', 'starlight', svg(720, 400, `<rect width="720" heig
 
   // Torpedo cutaway.
   save(POST, 'torpedo', paper(720, 360, `<path d="M70 130H540Q650 138 672 180 650 222 540 230H70Q52 180 70 130z" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M58 152 22 142V218L58 208z" fill="${GREY}"/><rect x="82" y="148" width="86" height="64" rx="8" fill="${PALEBLUE}" stroke="${DEEP}" stroke-width="3"/><rect x="198" y="148" width="140" height="64" rx="32" fill="#fff" stroke="${GREY}" stroke-width="3"/><rect x="362" y="148" width="140" height="64" rx="32" fill="#fff" stroke="${DEEP}" stroke-width="3" stroke-dasharray="8 6"/><circle cx="268" cy="180" r="17" fill="${GREY}"/><circle cx="432" cy="180" r="17" fill="${DEEP}"/><path d="M536 152H580Q626 160 640 180 626 200 580 208H536z" fill="${AMBER}" stroke="${INK}" stroke-width="2"/><g stroke="${INK}" stroke-width="1.5"><path d="M125 142V92M268 218V268M432 142V92M588 212V268"/></g>${text(125, 78, 'Engine')}${text(268, 296, 'Matter')}${text(432, 78, 'Antimatter')}${text(588, 296, 'Guidance')}${text(432, 262, 'held by', { size: 21, fill: SOFT })}${text(432, 288, 'magnets', { size: 21, fill: SOFT })}`));
+
+  // Navy and photon torpedoes at the same scale: 104 pixels to a meter (5.8 m and 2.1 m long).
+  save(POST, 'torpedoes', paper(720, 380, `${text(58, 62, 'Navy Mark 48: 5.8 meters', { anchor: 'start' })}<path d="M58 88 30 80V152L58 144z" fill="${SOFT}"/><path d="M110 88H620Q661 92 661 116 661 140 620 144H110L58 128V104z" fill="${GREY}" stroke="${INK}" stroke-width="3"/><path d="M600 89V143M460 88V144M200 88V144" stroke="${INK}" stroke-width="1.5"/>${text(58, 226, 'Photon torpedo: 2.1 meters', { anchor: 'start' })}<path d="M70 252H226Q264 258 276 276 264 294 226 299H70Q58 276 70 252z" fill="${DEEP}" stroke="${INK}" stroke-width="3"/><path d="M90 276H240" stroke="${PALEBLUE}" stroke-width="5"/><path d="M58 340H162M58 332V348M162 332V348" stroke="${INK}" stroke-width="2"/>${text(176, 348, '1 meter', { anchor: 'start', size: 21, fill: SOFT })}`));
 
   // Phased array: together, then staggered.
   {
