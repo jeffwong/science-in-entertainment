@@ -148,3 +148,93 @@ save('science-of-warp-drive', 'starlight', svg(720, 400, `<rect width="720" heig
     save(POST, 'twoplaces', paper(720, 560, `${row(76, 'Before', ship(600, 100, -0.6, INK, SOFT))}<path d="M40 154H680M40 340H680" stroke="${GREY}" stroke-width="1.5"/>${row(240, 'The jump: two Stargazers', `${ship(210, 264, -0.6, INK, SOFT)}${ghost(600, 264, -0.6)}${arrow(520, 264, 300, 264, { color: AMBER, dash: '10 7' })}${text(210, 322, 'really here', { size: 22 })}${text(600, 322, 'old light', { size: 22, fill: DEEP })}`)}${row(420, 'One second later', `${ship(210, 444, -0.6, INK, SOFT)}${text(210, 502, 'phasers, torpedoes', { size: 22 })}`)}`));
   }
 }
+
+// Star Trek shields post.
+{
+  const POST = 'star-trek-shields', SOFT = '#5c6570', AMBER = '#e0a25c', PALEBLUE = '#cfe0f2';
+  const paper = (w, h, s) => svg(w, h, `<rect width="${w}" height="${h}" fill="${PAPER}"/>${s}`);
+  const note = (x, y, t, o = {}) => text(x, y, t, { size: 21, fill: SOFT, ...o });
+  const head = (x, y, deg, color, s = 1) => `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(${s})" d="M-20-11 0 0-20 11z" fill="${color}"/>`;
+  const line = (x1, y1, x2, y2, color, w = 4) => `<path d="M${x1} ${y1}L${x2 - (18 * (x2 - x1)) / Math.hypot(x2 - x1, y2 - y1)} ${y2 - (18 * (y2 - y1)) / Math.hypot(x2 - x1, y2 - y1)}" stroke="${color}" stroke-width="${w}"/>${head(x2, y2, (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI, color)}`;
+  const rule = (y) => `<path d="M40 ${y}H680" stroke="${GREY}" stroke-width="1.5"/>`;
+  // Streamlines of a flow around a circle, coming from the left. Returns points from x = -6 to xEnd, in radii.
+  const flow = (y0, xEnd) => {
+    let x = -6, y = y0; const pts = [[x, y]];
+    while (x < xEnd && pts.length < 4000) {
+      const r2 = x * x + y * y, r4 = r2 * r2, u = 1 - (x * x - y * y) / r4, v = (-2 * x * y) / r4, s = Math.hypot(u, v) || 1;
+      x += (0.02 * u) / s; y += (0.02 * v) / s; pts.push([x, y]);
+    }
+    return pts;
+  };
+  const stream = (pts, cx, cy, R, color, w, arrow = true) => {
+    const q = pts.map(([x, y]) => [cx + x * R, cy + y * R]).filter(([x]) => x > 36), [a, b] = [q.at(-8), q.at(-1)];
+    return `<path d="M${q.slice(0, -6).filter((_, i) => i % 6 === 0).map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${color}" stroke-width="${w}"/>${arrow ? head(b[0], b[1], (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI, color, 0.8) : ''}`;
+  };
+  const bubble = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${PALEBLUE}" stroke-width="16"/><circle cx="${cx}" cy="${cy}" r="${r + 8}" fill="none" stroke="${DEEP}" stroke-width="3"/>`;
+  const burst = (x, y, r) => { let d = ''; for (let i = 0; i < 20; i++) { const a = (i * Math.PI) / 10, q = i % 2 ? r * 0.5 : r; d += `${i ? 'L' : 'M'}${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; } return `<path d="${d}z" fill="${AMBER}" stroke="${INK}" stroke-width="2"/>`; };
+
+  // One shield, two kinds of trouble.
+  {
+    const cx = 440, R = 104;
+    // Each streamline lets go of the shield at a different place, so the beam fans out.
+    const beam = [-0.16, -0.1, -0.04, 0.04, 0.1, 0.16].map((y) => {
+      const pts = flow(y, { 0.16: -0.62, 0.1: -0.36, 0.04: -0.08 }[Math.abs(y)]), [a, b] = [pts.at(-9), pts.at(-1)], s = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (let k = 1; k < 200 && Math.abs(b[1] + (k * 0.02 * (b[1] - a[1])) / s) < 1.5 && b[0] + k * 0.02 < 2.2; k++) pts.push([b[0] + (k * 0.02 * (b[0] - a[0])) / s, b[1] + (k * 0.02 * (b[1] - a[1])) / s]);
+      return stream(pts, cx, 190, R, AMBER, 4);
+    }).join('');
+    const casing = (x, y, deg) => `<g transform="translate(${x} ${y}) rotate(${deg})"><path d="M-34-12H16Q34-8 38 0 34 8 16 12H-34z" fill="${DEEP}" stroke="${INK}" stroke-width="2"/></g>`;
+    const path = `<path d="M130 480H232Q298 480 322 410L334 372" fill="none" stroke="${DEEP}" stroke-width="4" stroke-dasharray="10 7"/>`;
+    save(POST, 'deflect', paper(720, 660, `${text(40, 46, 'A beam', { anchor: 'start' })}${beam}${bubble(cx, 190, R - 14)}${ship(cx - 4, 190, 0.62, INK, SOFT)}${note(40, 250, 'bent and spread out', { anchor: 'start' })}${rule(364)}<g transform="translate(0 34)">${text(40, 376, 'A torpedo', { anchor: 'start' })}${path}${bubble(cx, 500, R - 14)}${ship(cx - 4, 500, 0.62, INK, SOFT)}${casing(92, 480, 0)}${casing(262, 472, -22)}${burst(342, 372, 30)}${note(386, 380, 'bursts outside', { anchor: 'start' })}${note(40, 540, 'shoved aside', { anchor: 'start' })}</g>`));
+  }
+
+  // Force field or shield.
+  {
+    let air = ''; for (let i = 0; i < 26; i++) { const x = 58 + ((i * 47) % 92), y = 122 + ((i * 83) % 206); air += `<circle cx="${x}" cy="${y}" r="5" fill="${DEEP}"/>`; }
+    const cx = 540, cy = 224, r = 84; let out = '';
+    for (const a of [-150, -90, -30, 30, 90, 150]) {
+      const t = (a * Math.PI) / 180, ux = Math.cos(t), uy = Math.sin(t), x = cx + ux * (r + 16), y = cy + uy * (r + 16), px = -uy, py = ux;
+      const A = [x + ux * 46 - px * 30, y + uy * 46 - py * 30], B = [x + ux * 46 + px * 30, y + uy * 46 + py * 30];
+      out += `<path d="M${A.map((n) => n.toFixed(1)).join(' ')}L${x.toFixed(1)} ${y.toFixed(1)}L${(B[0] - ux * 9 - px * 6).toFixed(1)} ${(B[1] - uy * 9 - py * 6).toFixed(1)}" fill="none" stroke="${AMBER}" stroke-width="4" stroke-linejoin="round"/>${head(B[0], B[1], (Math.atan2(B[1] - y, B[0] - x) * 180) / Math.PI, AMBER, 0.8)}`;
+    }
+    save(POST, 'field-or-shield', paper(720, 430, `${text(178, 50, 'Force field')}${text(540, 50, 'Shield')}<path d="M350 30V400" stroke="${GREY}" stroke-width="1.5"/><path d="M40 92H178M40 356H178" stroke="${INK}" stroke-width="5"/>${air}<rect x="170" y="108" width="16" height="232" fill="${PALEBLUE}" stroke="${DEEP}" stroke-width="3"/><rect x="158" y="84" width="40" height="24" rx="5" fill="${INK}"/><rect x="158" y="340" width="40" height="24" rx="5" fill="${INK}"/>${note(104, 402, 'air')}${note(256, 402, 'space')}${note(212, 102, 'emitter', { anchor: 'start' })}${out}${bubble(cx, cy, r - 8)}${ship(cx - 3, cy, 0.5, INK, SOFT)}${note(540, 402, 'attacks turned away')}`));
+  }
+
+  // Frequency: pulses out of step, then in step.
+  {
+    const P = 96, X0 = 132, bar = 56;
+    const row = (y, label, shift, color, end) => {
+      let s = text(40, y - 26, label, { anchor: 'start' }) + note(40, y + 36, 'shield', { anchor: 'start' }) + note(40, y + 112, 'beam', { anchor: 'start' });
+      for (let i = 0; i < 6; i++) {
+        const x = X0 + i * P, b = x + bar + 6 + shift, w = P - bar - 12;
+        s += `<rect x="${x}" y="${y}" width="${bar}" height="58" rx="4" fill="${DEEP}"/>`;
+        s += `<rect x="${b}" y="${y + 98}" width="${w}" height="16" rx="8" fill="${color}" stroke="${INK}" stroke-width="1.5"/>`;
+        s += shift ? `<path d="M${b + w / 2} ${y + 92}V${y + 72}" stroke="${INK}" stroke-width="3"/><path d="M${b + w / 2 - 12} ${y + 68}h24" stroke="${INK}" stroke-width="5"/>` : line(b + w / 2, y + 92, b + w / 2, y - 12, AMBER, 4);
+      }
+      return s + note(700, y + 148, end, { anchor: 'end' });
+    };
+    save(POST, 'frequency', paper(720, 480, `${row(74, 'Out of step', -42, '#fff', 'every pulse is blocked')}${rule(242)}${row(304, 'In step', 0, AMBER, 'every pulse gets through')}`));
+  }
+
+  // Harmonics 1, 3 and 5 add up to something close to a gate.
+  {
+    const wave = (y, A, f, color, w) => { let d = ''; for (let k = 0; k <= 480; k++) d += `${k ? 'L' : 'M'}${190 + k} ${(y - A * f((k / 480) * 4 * Math.PI)).toFixed(1)}`; return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`; };
+    const h = (n) => (t) => Math.sin(n * t) / n, sum = (t) => h(1)(t) + h(3)(t) + h(5)(t);
+    save(POST, 'harmonics', paper(720, 500, `${text(40, 82, 'Main beat', { anchor: 'start' })}${wave(76, 38, h(1), GREY, 4)}${text(40, 160, '3 × as fast', { anchor: 'start' })}${wave(154, 38, h(3), GREY, 4)}${text(40, 226, '5 × as fast', { anchor: 'start' })}${wave(220, 38, h(5), GREY, 4)}${rule(262)}${text(40, 382, 'Together', { anchor: 'start' })}<path d="M190 376H670" stroke="${GREY}" stroke-width="1.5" stroke-dasharray="6 6"/>${wave(376, 66, sum, DEEP, 6)}${note(250, 300, 'closed')}${note(490, 300, 'closed')}${note(370, 468, 'open')}${note(610, 468, 'open')}`));
+  }
+
+  // The solar wind flowing around Earth's magnetic field.
+  {
+    const cx = 330, cy = 236, R = 120;
+    const lines = [-1.3, -0.95, -0.6, -0.3, -0.08, 0.08, 0.3, 0.6, 0.95, 1.3].map((y) => stream(flow(y, 2.9), cx, cy, R, AMBER, 4)).join('');
+    let inner = ''; for (const s of [0.5, 0.72, 0.94]) for (const m of [-1, 1]) { let d = ''; for (let k = 0; k <= 60; k++) { const t = (k / 60) * Math.PI, r = R * s * Math.sin(t) ** 2; d += `${k ? 'L' : 'M'}${(cx + m * r * Math.sin(t)).toFixed(1)} ${(cy - r * Math.cos(t)).toFixed(1)}`; } inner += `<path d="${d}" fill="none" stroke="${DEEP}" stroke-width="2"/>`; }
+    save(POST, 'magnetosphere', paper(720, 520, `${lines}<circle cx="${cx}" cy="${cy}" r="${R - 4}" fill="#fff" stroke="${DEEP}" stroke-width="3"/>${inner}<circle cx="${cx}" cy="${cy}" r="22" fill="${DEEP}"/>${text(40, 494, 'Solar wind', { anchor: 'start' })}${text(cx, 494, 'Magnetic shield', { anchor: 'middle', fill: DEEP })}`));
+  }
+
+  // Wall areas on a scale where each line is a thousand times the last.
+  {
+    const x = (a) => 40 + (Math.log10(a) / 15) * 620; let s = '';
+    for (const [k, l] of [[0, '1'], [3, '1 thousand'], [6, '1 million'], [9, '1 billion'], [12, '1 trillion']]) s += `<path d="M${x(10 ** k)} 30V404" stroke="${GREY}" stroke-width="1.5"/>${text(x(10 ** k), 434, l, { size: 20, fill: SOFT, anchor: k ? 'middle' : 'start' })}`;
+    [['Brig doorway', 5, GREY], ['Picard\u2019s Enterprise', 7e5, DEEP], ['Deep Space Nine', 8e6, DEEP], ['A planet like Earth', 5.3e14, AMBER]].forEach(([l, a, c], i) => { const y = 72 + i * 88; s += `<rect x="40" y="${y}" width="${(x(a) - 40).toFixed(1)}" height="34" fill="${c}"/><rect x="38" y="${y - 32}" width="${l.length * 12.6}" height="28" fill="${PAPER}"/>${text(40, y - 10, l, { anchor: 'start' })}`; });
+    save(POST, 'sizes', paper(720, 490, `${s}${note(360, 472, 'square meters of wall')}`));
+  }
+}

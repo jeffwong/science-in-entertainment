@@ -1,12 +1,13 @@
-// Renders the Star Trek posts' covers as small ray-traced 3D scenes. Run with: node scripts/covers-3d.mjs weapons|warp [width] [out.jpg]
+// Renders the Star Trek posts' covers as small ray-traced 3D scenes. Run with: node scripts/covers-3d.mjs weapons|warp|shields [width] [out.jpg]
 // Needs Playwright with Chromium, which the site itself does not use.
 import { createRequire } from 'node:module';
 import sharp from 'sharp';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
-const SCENE = process.argv[2] === 'warp' ? 'warp' : 'weapons';
+const POSTS = { weapons: 'star-trek-weapons', warp: 'science-of-warp-drive', shields: 'star-trek-shields' };
+const SCENE = process.argv[2] in POSTS ? process.argv[2] : 'weapons';
 const W = Number(process.argv[3] ?? 2400), H = Math.round((W * 630) / 1200);
-const OUT = process.argv[4] ?? `src/content/posts/${SCENE === 'warp' ? 'science-of-warp-drive' : 'star-trek-weapons'}/cover.jpg`;
+const OUT = process.argv[4] ?? `src/content/posts/${POSTS[SCENE]}/cover.jpg`;
 
 const common = `#version 300 es
 precision highp float; out vec4 o; uniform vec2 R;
@@ -182,6 +183,56 @@ void main(){
   o=vec4(pow(clamp(col,0.,1.),vec3(1./2.2))+(hash(vec3(gl_FragCoord.xy,1.))-.5)/255.,1);
 }`;
 
+// The ship inside its shield, which spreads out an enemy's beam and stops a torpedo.
+const shields = `
+const vec3 E=vec3(3.75,1.75,2.55), C0=vec3(-.1,.02,0.), ENEMY=vec3(17.0,3.95,.2);
+vec3 onShield(vec3 d){ return C0+d/length(d/E); }
+void main(){
+  vec2 uv=(gl_FragCoord.xy*2.-R)/R.y; uv.x=-uv.x;
+  vec3 BEAM=onShield(vec3(2.9,1.05,-.25)), TORP=onShield(vec3(2.3,-.28,-1.75));
+  vec3 ro=vec3(-7.3,3.35,-6.3), ta=vec3(1.2,.56,.0), f=normalize(ta-ro), r=normalize(cross(f,vec3(.05,1,0))), u=cross(r,f);
+  const float Z=2.85; vec3 rd=normalize(uv.x*r+uv.y*u+Z*f), L=normalize(vec3(.35,.62,.70)), col=sky(rd);
+  // Both ships. The attacker is the shared enemy, moved farther away.
+  vec3 off=FOE-ENEMY; float t=-1.,tt=.05; bool hero=true;
+  for(int i=0;i<200;i++){ vec3 p=ro+rd*tt; float a=ship(p),b=foe(p+off),d=min(a,b); if(d<.0006*tt){ t=tt; hero=a<b; break; } tt+=d*.85; if(tt>45.) break; }
+  float far=t<0.?1e3:t;
+  if(t>0.){
+    vec3 p=ro+rd*t; vec2 k=vec2(1,-1)*.0007*t;
+    #define D(q) (hero?ship(q):foe((q)+off))
+    vec3 n=normalize(k.xyy*D(p+k.xyy)+k.yyx*D(p+k.yyx)+k.yxy*D(p+k.yxy)+k.xxx*D(p+k.xxx));
+    vec3 base=vec3(.36,.41,.48),em=vec3(0);
+    if(hero) hull(p,n,vec3(99.),base,em); else { base=vec3(.20,.30,.25)*(.7+.5*hash(floor((p+off)*7.))); em+=vec3(.2,1.,.45)*step(.93,hash(floor((p+off)*13.)))*.9; }
+    float s=1.,t2=.03; for(int i=0;i<36;i++){ float d=D(p+n*.01+L*t2); s=min(s,14.*d/t2); t2+=clamp(d,.02,.3); if(s<.01||t2>5.) break; } s=clamp(s,0.,1.);
+    float ao=clamp(D(p+n*.12)/.12,0.,1.)*.6+.4*clamp(D(p+n*.4)/.4,0.,1.), fr=pow(1.-max(dot(n,-rd),0.),4.);
+    vec3 lit=vec3(1.,.95,.88)*1.0*max(dot(n,L),0.)*s+vec3(.045,.08,.15)*(.55+.45*n.y)*ao+vec3(.08,.16,.30)*max(dot(n,normalize(vec3(-.5,.1,-.8))),0.)*ao;
+    if(hero){ vec3 v=BEAM-p; float d2=dot(v,v); lit+=vec3(.35,.95,.75)*2.6*max(dot(n,v)/sqrt(d2),0.)/(d2+.3); v=TORP-p; d2=dot(v,v); lit+=vec3(1.,.48,.14)*2.6*max(dot(n,v)/sqrt(d2),0.)/(d2+.3); }
+    col=base*lit+em+vec3(1)*pow(max(dot(n,normalize(L-rd)),0.),40.)*.35*s+vec3(.20,.34,.55)*fr*.5*ao;
+  }
+  // The shield: near and far walls, a bright rim, and ripples around each hit.
+  { vec3 oc=(ro-C0)/E,dd=rd/E; float a=dot(dd,dd),b=dot(oc,dd),q=b*b-a*(dot(oc,oc)-1.);
+    if(q>0.) for(int i=0;i<2;i++){ float s=(-b+(i==0?-1.:1.)*sqrt(q))/a; if(s>far) continue;
+      vec3 p=ro+rd*s,n=normalize((p-C0)/(E*E)); float g=pow(1.-abs(dot(n,rd)),2.6),w=i==0?1.:.45;
+      float d1=distance(p,BEAM),d2=distance(p,TORP),tex=.65+.35*noise(p*5.);
+      float r1=.5+.5*sin(d1*11.),r2=.5+.5*sin(d2*12.);
+      col+=vec3(.14,.50,1.)*(g*.62+.012)*w;
+      col+=(vec3(.16,.62,1.)*exp(-d1*.85)*(.06+1.25*r1*r1*r1)+vec3(.35,1.,.72)*exp(-d1*3.2)*.8)*tex*w*1.05;
+      col+=(vec3(.16,.55,1.)*exp(-d2*.95)*(.06+1.25*r2*r2*r2)+vec3(1.,.50,.16)*exp(-d2*2.6)*.9)*tex*w; } }
+  // The enemy's beam, which ends at the shield.
+  { vec3 s=seg(ro,rd,ENEMY+vec3(-1.5,-.15,-.1),BEAM); if(s.y<far+.15){ float w=.016+.0026*s.y,d=s.x;
+      col+=vec3(.16,1.,.46)*(.0036/(d*d+.0018)*.5+.055/(d+.07)*.30)+vec3(.80,1.,.88)*(1.-smoothstep(w*.3,w*1.5,d))*2.2; } }
+  #define PR(P) (vec2(dot(P-ro,r),dot(P-ro,u))*Z/dot(P-ro,f))
+  col+=flare(uv,PR(BEAM),.20,vec3(.25,1.,.62))*.75;
+  // A second torpedo on its way in, with a short trail.
+  { vec3 P=mix(TORP,ENEMY,.36),q=normalize(ENEMY-TORP),s=seg(ro,rd,P+q*1.8,P); if(s.y<far) col+=vec3(1.,.22,.05)*.0045/(s.x*s.x+.003)*s.z*s.z*.5;
+    col+=flare(uv,PR(P),.17,vec3(1.,.27,.06)); }
+  // The torpedo bursting against the outside of the shield.
+  { vec2 c=PR(TORP),d=uv-c; float l=length(d),an=atan(d.y,d.x),sp=.55+.45*noise(vec3(cos(an)*5.,sin(an)*5.,l*6.));
+    col+=flare(uv,c,.30,vec3(1.,.34,.08))*.9+vec3(1.,.42,.10)*exp(-l*8.)*sp*1.1; }
+  col*=1.-.20*dot(uv*vec2(.5,.8),uv*vec2(.5,.8));
+  col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
+  o=vec4(pow(clamp(col,0.,1.),vec3(1./2.2))+(hash(vec3(gl_FragCoord.xy,1.))-.5)/255.,1);
+}`;
+
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const page = await browser.newPage();
 const url = await page.evaluate(async ([src, w, h]) => {
@@ -197,6 +248,6 @@ const url = await page.evaluate(async ([src, w, h]) => {
   g.enable(g.SCISSOR_TEST);
   for (let y = 0; y < h; y += 60) { g.scissor(0, y, w, 60); g.drawArrays(g.TRIANGLES, 0, 3); g.finish(); await new Promise((r) => setTimeout(r)); }
   return c.toDataURL('image/png');
-}, [common + (SCENE === 'warp' ? warp : weapons), W * 2, H * 2]);
+}, [common + { weapons, warp, shields }[SCENE], W * 2, H * 2]);
 await browser.close();
 await sharp(Buffer.from(url.split(',')[1], 'base64')).resize(W).jpeg({ quality: 86, mozjpeg: true }).toFile(OUT);
