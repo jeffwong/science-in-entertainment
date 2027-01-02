@@ -124,25 +124,6 @@ save('science-of-warp-drive', 'starlight', svg(720, 400, `<rect width="720" heig
   const enemy = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M34 0-14-24-30-16-20 0-30 16-14 24z" fill="${AMBER}" stroke="${INK}" stroke-width="2"/>`;
   const ghost = (x, y, s) => `<g opacity=".32">${ship(x, y, s, DEEP, DEEP)}</g>`;
 
-  // Cover: waves from 24 small sources in a row, each a little later than the last, adding up to one slanted beam.
-  {
-    const N = 24, WAVE = 0.46, STEER = 0.66, GAP = WAVE / 2, k = (2 * Math.PI) / WAVE;
-    const field = (x, y) => {
-      let re = 0, im = 0;
-      for (let n = 0; n < N; n++) { const sx = (n - (N - 1) / 2) * GAP, r = Math.hypot(x - sx, y) + 0.25, p = k * r + k * sx * Math.sin(STEER); re += Math.cos(p) / Math.sqrt(r); im += Math.sin(p) / Math.sqrt(r); }
-      return [re, Math.hypot(re, im)];
-    };
-    let rows = '';
-    for (let j = 0; j < 80; j++) {
-      const y = 12.5 - j * 0.16, base = 14 + j * 8.1, K = 62 + j * 0.3;
-      const pts = []; for (let i = 0; i <= 240; i++) { const [z, size] = field((i * 5 - 210) / K, y); const e = Math.min(1, size / 5); pts.push([i * 5, (base - Math.max(-1, Math.min(1, z / 5)) * 15 * e).toFixed(1), e]); }
-      let bright = '', on = false;
-      for (const [x, v, e] of pts) { if (e > 0.5) { bright += `${on ? 'L' : 'M'}${x} ${v}`; on = true; } else on = false; }
-      rows += `<path d="M${pts.map(([x, v]) => `${x} ${v}`).join('L')}"/>${bright && `<path d="${bright}" fill="none" stroke="#a9d0f5" stroke-width="2.4"/>`}`;
-    }
-    save(POST, 'cover', svg(1200, 630, `<rect width="1200" height="630" fill="${DARK}"/><g fill="${DARK}" stroke="#36506c" stroke-width="1.2" stroke-linejoin="round">${rows}</g>${ship(985, 400, 0.95, '#fff', '#aeb9c5')}`));
-  }
-
   // Phaser as a flow: plasma, crystal, strip, beam.
   {
     let cells = ''; for (let i = 0; i < 9; i++) cells += `<rect x="${402}" y="${92 + i * 28}" width="36" height="22" rx="4" fill="${i === 4 ? DEEP : PALEBLUE}" stroke="${DEEP}" stroke-width="2"/>`;

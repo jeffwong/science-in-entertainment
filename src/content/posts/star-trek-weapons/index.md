@@ -4,8 +4,8 @@ description: A tour of phasers, photon torpedoes and evasive maneuvers, the Navy
 date: 2027-01-01
 show: Star Trek
 topics: [Physics, Lasers]
-cover: ./cover.svg
-coverAlt: A beam of waves crossing a dark sea of ripples at an angle, passing just behind a small ship
+cover: ./cover.jpg
+coverAlt: A starship fires an orange phaser beam and two glowing photon torpedoes at an enemy ship, whose blue shield ripples where the beam lands
 ---
 
 The year is 2355, and the starship Stargazer is losing. A ship nobody recognizes has come out of nowhere and hit it twice. The shields are nearly gone. The attacker is coming back to finish the job.
@@ -130,8 +130,6 @@ Picture a row of pebbles held over a pond. Drop one, and a ring of ripples sprea
 *Nothing turns except the timing.*
 
 Harvard has a water tank that [shows this happening](https://sciencedemonstrations.fas.harvard.edu/presentations/ripple-tank-wave-phenomena). A phased array does it with radio waves or light. Many small sources sit side by side, and [tiny delays between them](https://au.mathworks.com/videos/what-are-phased-arrays-1666083087292.html) swing the combined beam in a new direction. Radars do it every day, and researchers are [doing it with lasers](https://cga.anu.edu.au/research/activities/laser-beam-steering-subsystem-optical-phased-array).
-
-The beam in the picture at the top of this post is drawn from the same math. It comes from 24 small sources, each a little later than the last.
 
 ### From stun to vaporize
 
