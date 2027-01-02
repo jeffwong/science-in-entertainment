@@ -43,7 +43,34 @@ Someone who loves the show and has high school physics and astronomy, but is new
 - Draw simple line diagrams in `scripts/art.mjs`: pale grey background, one blue, an amber accent, and labels that are readable on a phone.
 - Repeat a visual idea, so that later pictures build on earlier ones.
 - Use captions to add a thought, not to repeat the label.
-- Draw the cover from the real math when possible.
+
+## Headline images
+
+The cover should look like a frame from the show, not a diagram. Our first covers were line drawings, and they looked elementary. The covers to match are [the weapons post's](src/content/posts/star-trek-weapons/cover.jpg) and [the warp drive post's](src/content/posts/science-of-warp-drive/cover.jpg).
+
+**Plan the scene**
+
+- Show the post's subject in action, in one moment a fan knows at a glance: phasers firing, a ship at warp.
+- Put the science in the scene. The ripples on the shield show where the beam lands. The grid under the warp ship follows Alcubierre's equations, with amber where space expands and blue where it contracts.
+- If the post says the picture comes from real math, keep that true. When a cover changes, check the post for sentences about the old one.
+- Model our own ships and props in the spirit of the show. Never use studio artwork, stills or logos.
+
+**Make it cinematic**
+
+- Look over the ship's shoulder, from behind and above, so the viewer is flying along.
+- Build one strong diagonal from the lower left to the upper right, and let the ship fill a good part of the frame.
+- Keep the background dark and deep blue. Save the bright light for the subject.
+- Use two colors of light, warm amber against cool blue, and let them fall on the hull.
+- Add small details that give a sense of size, like lit windows, hull panels and distant stars.
+- Hold back. Too many streaks, a bubble that's too solid or too much light flattens the picture.
+
+**Build it**
+
+- `scripts/covers-3d.mjs` renders the covers in code as 3D scenes. The ship, the stars and the nebula are shared, so a new Star Trek cover only needs its own scene. Another show needs its own ships and props.
+- Work small and look often. Render at 1400 pixels wide, fix what looks wrong, and repeat. Change one thing at a time, and zoom in on odd details.
+- Finish at 2400 × 1260 as a JPG, `cover.jpg`, in the post's folder. The script smooths the edges by drawing at twice that size.
+- Write alt text that describes the action.
+- Check the cover on the post and on the home page, at desktop and phone sizes. It has to read clearly as a small card too.
 
 ## Research and links
 
