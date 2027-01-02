@@ -4,8 +4,8 @@ description: A tour of the Enterprise's engine room, and of the real science tha
 date: 2027-01-01
 show: Star Trek
 topics: [Physics, Space travel]
-cover: ./cover.svg
-coverAlt: A wireframe surface around a small ship, rising into a ridge behind it and dropping into a trough ahead
+cover: ./cover.jpg
+coverAlt: A starship rides in a clear bubble over a glowing grid of space, which rises in an amber ridge behind it and drops into a blue trough ahead, as stars streak past
 ---
 
 On April 5, 2063, Zefram Cochrane straps into the Phoenix, a homemade ship built on top of an old nuclear missile. Cochrane cranks up "Magic Carpet Ride," gives the order to "engage," and becomes the first human to travel faster than light. The flash catches the eye of a passing Vulcan ship, and history changes that same evening.

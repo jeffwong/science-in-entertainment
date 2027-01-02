@@ -43,8 +43,8 @@ Cloudflare Workers builds the site from this repository (`wrangler.jsonc`). Push
 | `npm run build` | Builds the live site into `dist/`, without drafts |
 | `SHOW_DRAFTS=true npm run build` | Builds the site with drafts, for a preview host |
 | `npm run preview:page` | Packs the whole site, with drafts, into `.preview/index.html` |
-| `node scripts/art.mjs` | Redraws the posts' covers and figures |
-| `node scripts/weapons-cover.mjs` | Redraws the weapons post's 3D cover (needs Playwright) |
+| `node scripts/art.mjs` | Redraws the posts' figures |
+| `node scripts/covers-3d.mjs weapons` | Redraws a post's 3D cover, `weapons` or `warp` (needs Playwright) |
 | `npm run check` | Checks the code for type errors |
 
 The blog's name, address and description are in `src/site.ts`.

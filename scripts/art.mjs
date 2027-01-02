@@ -1,7 +1,6 @@
-// Draws the posts' covers and figures. Run with: node scripts/art.mjs
+// Draws the posts' figures. Run with: node scripts/art.mjs
 import { writeFileSync } from 'node:fs';
 
-const DARK = '#0e1217', PALE = '#dfe6ee';
 const PAPER = '#f3f4f5', INK = '#14171b', DEEP = '#1f5fa8', GREY = '#9aa3ad';
 const svg = (w, h, s) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${s}</svg>\n`;
 const text = (x, y, t, { anchor = 'middle', size = 24, fill = INK } = {}) =>
@@ -9,30 +8,6 @@ const text = (x, y, t, { anchor = 'middle', size = 24, fill = INK } = {}) =>
 const save = (post, name, s) => writeFileSync(`src/content/posts/${post}/${name}.svg`, s);
 const ship = (x, y, s, fill, shade) =>
   `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70-5-92-30h26L-8-12zM-70 5l-22 25h26L-8 12z" fill="${shade}"/><path d="M-78-9C-30-15 40-14 104 0 40 14-30 15-78 9z" fill="${fill}"/><path d="M-78 2 104 0C40 14-30 15-78 9z" fill="${shade}"/></g>`;
-
-// Warp drive cover: how fast space expands (up) or contracts (down) around Alcubierre's bubble.
-{
-  const R = 2, S = 1.9, NX = 62, NY = 34, X = 6.4, Y = 4.6;
-  const f = (r) => (Math.tanh(S * (r + R)) - Math.tanh(S * (r - R))) / (2 * Math.tanh(S * R));
-  const theta = (x, y) => { const r = Math.hypot(x, y) || 1e-6; return (x / r) * (f(r + 1e-4) - f(r - 1e-4)) / 2e-4; };
-  const A = -0.36, E = 0.56, K = 78;
-  const at = (i, j) => {
-    const x = -X + (2 * X * i) / NX, y = -Y + (2 * Y * j) / NY, z = theta(x, y) * 1.75;
-    const u = x * Math.cos(A) - y * Math.sin(A), v = x * Math.sin(A) + y * Math.cos(A);
-    return { p: `${(600 + u * K).toFixed(1)} ${(335 + v * K * Math.sin(E) - z * K * Math.cos(E)).toFixed(1)}`, v, z };
-  };
-  const cells = [];
-  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
-    const c = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)];
-    cells.push({ v: c.reduce((a, b) => a + b.v, 0), z: c.reduce((a, b) => a + b.z, 0) / 4, d: `M${c.map((q) => q.p).join('L')}z` });
-  }
-  cells.sort((a, b) => a.v - b.v);
-  const mix = (a, b, t) => '#' + [0, 1, 2].map((k) => Math.round(a[k] + (b[k] - a[k]) * t).toString(16).padStart(2, '0')).join('');
-  const tone = (z) => { const t = Math.min(1, Math.abs(z) / 1.5); return z < 0 ? mix([22, 28, 36], [38, 92, 150], t) : mix([22, 28, 36], [150, 160, 172], t); };
-  let out = '', last = '';
-  for (const c of cells) { const t = tone(c.z); if (t !== last) { out += `${last && '"/>'}<path fill="${t}" d="`; last = t; } out += c.d; }
-  save('science-of-warp-drive', 'cover', svg(1200, 630, `<rect width="1200" height="630" fill="${DARK}"/><g stroke="${PALE}" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round">${out}"/></g>${ship(600, 318, 0.62, '#fff', '#aeb9c5')}`));
-}
 
 // Warp bubble figure: the same idea, seen from the side.
 {
