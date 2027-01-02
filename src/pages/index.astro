@@ -3,13 +3,11 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { formatDate, getPosts, groups, readingTime, slug } from '../posts';
-import { site } from '../site';
 const posts = await getPosts();
 const [lead, ...rest] = posts;
 const shows = groups(posts, 'shows');
 ---
-<Base>
-  <div class="wrap intro"><h1>{site.tagline}</h1></div>
+<Base masthead>
   {lead ? (
     <article class="lead">
       <div class="wrap">

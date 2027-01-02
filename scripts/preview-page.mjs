@@ -29,7 +29,7 @@ css = css
 const sections = pages.map((p) => {
   const title = pick(p.html, /<title>[^<]*/).slice(7);
   const main = p.html.match(/<main[^>]*>([\s\S]*)<\/main>/)[1];
-  return `<section data-page="${known.get(p.path)}" data-title="${title.replace(/"/g, '&quot;')}"${p.path === '/' ? '' : ' hidden'}>${fix(main)}</section>`;
+  return `<section data-page="${known.get(p.path)}" data-title="${title.replace(/"/g, '&quot;')}"${p.path === '/' ? '' : ' hidden'}>${fix(pick(p.html, /<header class="top[\s\S]*?<\/header>/))}${fix(main)}</section>`;
 });
 const title = pick(home, /<title>[^<]*/).slice(7);
 
@@ -38,7 +38,6 @@ writeFileSync('.preview/index.html', `<!DOCTYPE html>
 <meta name="claude:search" content="A working preview of a blog about the science in TV shows and films. Visitors read posts and browse them by show or topic. It looks like a science magazine, in black, white and blue with serif headlines.">
 <meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}
 [hidden]{display:none!important}</style></head><body>
-${fix(pick(home, /<header class="top"[\s\S]*?<\/header>/)).replace(' aria-current="page"', '')}
 <main id="main">${sections.join('\n')}</main>
 ${fix(pick(home, /<footer[\s\S]*<\/footer>/)).replace(/<p><a[^>]*>RSS feed<\/a><\/p>/, '')}
 <script>{
